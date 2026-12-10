@@ -189,3 +189,113 @@
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
 }
+
+
+/* ---------- DEV-O-LUTION 2027 ANIMATIONS ---------- */
+
+/* Animated navbar entrance */
+@keyframes navbarReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar-reveal {
+  animation: navbarReveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Animated navigation underline */
+.nav-link {
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #f5c842, #ffffff);
+  box-shadow: 0 0 10px rgba(245, 200, 66, 0.7);
+  transition: width 0.4s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Planet orbital animation */
+@keyframes planetOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.planet-orbit {
+  transform-origin: center;
+  animation: planetOrbit 18s linear infinite;
+}
+
+/* Glowing button effect */
+.glow-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.glow-button:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 15px rgba(255, 255, 255, 0.2),
+    0 0 35px rgba(40, 110, 255, 0.3);
+}
+
+/* Hero content reveal */
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero-reveal {
+  animation: heroReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-delay-1 { animation-delay: 0.2s; }
+.hero-delay-2 { animation-delay: 0.4s; }
+.hero-delay-3 { animation-delay: 0.6s; }
+.hero-delay-4 { animation-delay: 0.8s; }
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .navbar-reveal,
+  .planet-orbit,
+  .hero-reveal {
+    animation: none !important;
+  }
+
+  .nav-link::after {
+    transition: none;
+  }
+
+  .glow-button {
+    transition: none;
+  }
+}
