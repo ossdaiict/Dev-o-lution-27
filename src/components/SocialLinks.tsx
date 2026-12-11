@@ -32,7 +32,7 @@ export function SocialLinks() {
             rel="noopener noreferrer"
             aria-label={name}
             title={name}
-            className="glass flex size-10 items-center justify-center rounded-full text-white/85 transition hover:-translate-y-1 hover:text-[#d8b52c]"
+            className="flex size-10 items-center justify-center border-2 border-[#f6f3ea] shadow-[4px_4px_0_#fbbc05] transition hover:-translate-y-1 hover:bg-[#fbbc05] hover:text-black"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" className="size-5" aria-hidden>
               <path d={path} />
