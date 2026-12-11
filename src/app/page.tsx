@@ -1,5 +1,4 @@
 
-import { Navbar } from "@/components/Navbar";
 import Image from "next/image";
 import { Countdown } from "@/components/Countdown";
 import { EvolveWord } from "@/components/EvolveWord";
