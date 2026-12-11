@@ -1,20 +1,32 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { CursorGlow } from "@/components/CursorGlow";
-import { SocialLinks } from "@/components/SocialLinks";
+import {
+  ChartColumn,
+  Code,
+  Megaphone,
+  PenTool,
+  Rocket,
+  Sparkles,
+  Trophy,
+  Users,
+} from "lucide-react";
+import { Marquee } from "@/components/theme/Marquee";
+import { PlanetTrail } from "@/components/theme/PlanetTrail";
+import { SidewaysRail } from "@/components/theme/SidewaysRail";
+import { SiteFooter } from "@/components/theme/SiteFooter";
+import { SiteNav } from "@/components/theme/SiteNav";
+import { Stamp } from "@/components/theme/Stamp";
+import { Starfield } from "@/components/theme/Starfield";
+import { BouncyText } from "@/components/theme/BouncyText";
+import { TrackTicket } from "@/components/theme/TrackTicket";
+import { StickerBoard } from "@/components/speaker-manual/StickerBoard";
+import { BLUE, GREEN, RED, TRACKS, YELLOW } from "@/lib/event";
 
 export const metadata: Metadata = {
   title: "Speaker Manual | Dev-o-lution 2027",
   description:
     "Session formats, conference tracks and speaker benefits for Dev-o-lution 2027 by GDG DAU.",
 };
-
-const BLUE = "#4285f4";
-const RED = "#ea4335";
-const YELLOW = "#fbbc05";
-const GREEN = "#34a853";
-const GOOGLE = [BLUE, RED, YELLOW, GREEN];
 
 const NAV = [
   { label: "Formats", href: "#formats" },
@@ -23,12 +35,12 @@ const NAV = [
 ];
 
 const AUDIENCE = [
-  "Aspiring Developers & Engineers",
-  "Tech Innovators & Designers",
-  "ML/AI Enthusiasts",
-  "Data Scientists & Analysts",
-  "Startup Founders & Entrepreneurs",
-  "Technology Leaders",
+  { who: "Aspiring Developers & Engineers", Icon: Code, color: BLUE, tilt: "-rotate-3" },
+  { who: "Tech Innovators & Designers", Icon: PenTool, color: RED, tilt: "rotate-2" },
+  { who: "ML/AI Enthusiasts", Icon: Sparkles, color: YELLOW, tilt: "-rotate-1" },
+  { who: "Data Scientists & Analysts", Icon: ChartColumn, color: GREEN, tilt: "rotate-3" },
+  { who: "Startup Founders & Entrepreneurs", Icon: Rocket, color: YELLOW, tilt: "-rotate-2" },
+  { who: "Technology Leaders", Icon: Users, color: BLUE, tilt: "rotate-1" },
 ];
 
 // Length of the time axis the session bars are drawn on, in minutes
@@ -52,151 +64,152 @@ const FORMATS = [
   },
 ];
 
-const TRACKS = [
-  { name: "AI/ML & GenAI", about: "Artificial Intelligence & Machine Learning" },
-  { name: "Web3 & Blockchain", about: "Decentralized Technologies" },
-  { name: "Cloud & DevOps", about: "Infrastructure & Operations" },
-  { name: "Mobile & Web", about: "Application Development" },
-  { name: "Data Engineering", about: "Data Architecture & Analytics" },
-  { name: "Cyber Security", about: "Security & Privacy" },
-  { name: "Startup & Innovation", about: "Entrepreneurship & Product Development" },
-];
-
 const BENEFITS = [
   {
     title: "Industry Recognition",
     text: "Position yourself as a thought leader in your domain and expand your professional influence.",
+    Icon: Trophy,
+    color: YELLOW,
+    tilt: "md:-rotate-2",
   },
   {
     title: "Elite Network Access",
     text: "Connect with top-tier speakers, innovators, and decision-makers from leading organizations.",
+    Icon: Users,
+    color: BLUE,
+    tilt: "md:rotate-1 md:translate-y-6",
   },
   {
     title: "Platform Amplification",
     text: "Leverage our extensive community reach to amplify your message and personal brand.",
+    Icon: Megaphone,
+    color: RED,
+    tilt: "md:-rotate-1",
   },
 ];
 
-const H2 = "text-3xl font-extrabold tracking-tight sm:text-4xl";
+const H2 = "text-4xl font-bold uppercase leading-none tracking-tight sm:text-6xl";
+const WRAP = "mx-auto w-full max-w-5xl px-5";
 
 export default function SpeakerManual() {
   return (
-    <div className="relative isolate flex-1 text-white">
-      {/* fixed backdrop, so the glass has colour behind it at every scroll position */}
-      <div aria-hidden className="aurora grain fixed inset-0 -z-10 overflow-hidden">
-        <CursorGlow />
-      </div>
+    <div className="relative isolate flex-1 overflow-x-clip bg-[#0c0d12] text-[#f6f3ea]">
+      <Starfield />
+      <SiteNav links={NAV} collapse />
 
-      <header className="sticky top-0 z-20 px-4 pt-4">
-        <nav
-          aria-label="Speaker manual"
-          className="liquid mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full pl-5 pr-2"
+      <main>
+        <section
+          className={`${WRAP} grid min-h-[calc(100dvh-6rem)] items-center gap-10 py-14 lg:grid-cols-[3fr_2fr]`}
         >
-          <Link href="/" aria-label="Dev-o-lution home">
-            <Image
-              src="/dev_logo_cropped.png"
-              alt=""
-              width={1875}
-              height={320}
-              className="h-5 w-auto invert sm:h-6"
-            />
-          </Link>
-          <ul className="flex text-sm font-medium sm:text-base">
-            {NAV.map(({ label, href }) => (
-              <li key={href} className="max-sm:hidden">
-                <a
-                  href={href}
-                  className="block rounded-full px-4 py-2 text-white/85 transition-colors hover:bg-white/10 hover:text-white"
-                >
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </header>
-
-      <main className="mx-auto flex max-w-5xl flex-col gap-24 px-4 pb-20 sm:gap-32">
-        <section className="flex min-h-[70dvh] flex-col items-center justify-center pt-12 text-center">
-          <h1 className="max-w-4xl text-balance text-5xl font-extrabold leading-[1.05] tracking-tight sm:text-7xl">
-            Share your expertise at Dev-o-lution
-          </h1>
-          <p className="mt-5 text-4xl font-extrabold tracking-wider text-[#d8b52c] sm:text-5xl">
-            2027
-          </p>
-          <p className="mt-6 max-w-xl text-balance text-lg text-white/85 sm:text-2xl">
-            Inspire 500+ developers and shape the future of technology
-          </p>
-        </section>
-
-        <section className="liquid grid gap-6 rounded-[2rem] p-6 sm:p-10 md:grid-cols-[2fr_3fr] md:gap-12">
-          <h2 className={H2}>Your expertise matters</h2>
-          <div className="space-y-4 text-lg leading-relaxed text-white/85">
-            <p>
-              Dev-o-lution 2027 is seeking exceptional speakers like you to inspire,
-              educate, and lead our community of 500+ developers and technologists.
+          <div>
+            <p className="inline-block -rotate-3 border-3 border-black bg-[#ea4335] px-4 py-2 font-bold text-black shadow-[5px_5px_0_#f6f3ea]">
+              Calling all speakers
             </p>
-            <p>
-              As an industry expert, your unique insights and experiences will shape
-              the future of technology in Gandhinagar and beyond. We invite you to
-              share your groundbreaking work, innovative solutions, and vision for
-              the tech landscape.
+            <h1 className="mt-8">
+              <span className="block text-4xl font-bold uppercase leading-[1.05] tracking-tight sm:text-6xl">
+                <BouncyText text="Share your expertise at" />
+              </span>
+              <Image
+                src="/dev_logo_cropped.png"
+                alt="Dev-o-lution"
+                width={1875}
+                height={320}
+                preload
+                className="mt-5 h-auto w-full max-w-xl invert"
+              />
+              <span className="extrude mt-3 block text-6xl font-bold text-[#fbbc05] sm:text-8xl">
+                2027
+              </span>
+            </h1>
+            <p className="tape relative mt-10 inline-block max-w-md rotate-1 bg-[#f6f3ea] px-6 py-4 text-lg font-bold text-black shadow-[7px_7px_0_#34a853] sm:text-xl">
+              Inspire 500+ developers and shape the future of technology
             </p>
+          </div>
+          <div className="relative">
+            <PlanetTrail />
+            <Stamp />
           </div>
         </section>
 
-        <section className="text-center">
+        <Marquee items={TRACKS.map(({ name }) => name)} />
+
+        <section className={`${WRAP} py-20`}>
+          <div className="tape relative border-3 border-black bg-[#f6f3ea] p-6 text-black shadow-[12px_12px_0_#ea4335] sm:p-12">
+            <h2 className={`${H2} inline-block -rotate-1 bg-[#0c0d12] px-4 py-3 text-[#f6f3ea]`}>
+              Your expertise matters
+            </h2>
+            <div className="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed sm:text-xl">
+              <p>
+                Dev-o-lution 2027 is seeking exceptional speakers like you to{" "}
+                <mark className="bg-[#fbbc05] px-1">inspire, educate, and lead</mark> our
+                community of 500+ developers and technologists.
+              </p>
+              <p>
+                As an industry expert, your unique insights and experiences will shape
+                the future of technology in{" "}
+                <mark className="bg-[#9dc0fb] px-1">Gandhinagar and beyond</mark>. We
+                invite you to share your groundbreaking work, innovative solutions, and
+                vision for the tech landscape.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className={`${WRAP} py-20 text-center`}>
           <h2 className={H2}>Your audience</h2>
-          <p className="mt-3 text-lg text-white/80">
-            You&apos;ll be presenting to an eager audience of passionate
-            technologists, including:
+          <p className="mx-auto mt-5 max-w-xl text-lg text-[#f6f3ea]/80">
+            You&apos;ll be presenting to an eager audience of passionate technologists,
+            including:
           </p>
-          <ul className="mx-auto mt-8 flex max-w-3xl flex-wrap justify-center gap-3">
-            {AUDIENCE.map((who, i) => (
+          <p aria-hidden className="mt-6 hidden font-bold text-[#fbbc05] pointer-fine:block">
+            Drag the stickers around
+          </p>
+          <StickerBoard>
+            {AUDIENCE.map(({ who, Icon, color, tilt }) => (
               <li
                 key={who}
-                className="liquid flex items-center gap-3 rounded-full px-5 py-3 font-medium sm:text-lg"
+                className={`${tilt} flex items-center gap-3 border-3 border-black px-5 py-4 text-left text-lg font-bold text-black shadow-[6px_6px_0_#f6f3ea] pointer-fine:cursor-grab pointer-fine:active:cursor-grabbing sm:text-xl`}
+                style={{ background: color }}
               >
-                <span
-                  aria-hidden
-                  className="size-2.5 shrink-0 rounded-full"
-                  style={{ background: GOOGLE[i % GOOGLE.length] }}
-                />
+                <Icon aria-hidden className="size-7 shrink-0" />
                 {who}
               </li>
             ))}
-          </ul>
+          </StickerBoard>
         </section>
 
-        <section id="formats" className="scroll-mt-24">
+        <section id="formats" className={`${WRAP} scroll-mt-28 py-20`}>
           <h2 className={H2}>Session formats</h2>
-          <div className="liquid mt-8 rounded-[2rem] p-6 sm:p-10">
-            <ul className="space-y-10">
+          <div className="mt-10 border-3 border-[#f6f3ea] bg-[#15171f] p-6 shadow-[12px_12px_0_#34a853] sm:p-10">
+            <ul className="space-y-12">
               {FORMATS.map(({ name, min, max, color, text }) => (
                 <li key={name}>
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-                    <h3 className="text-2xl font-bold">{name}</h3>
-                    <p className="text-lg font-semibold tabular-nums">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <h3 className="text-2xl font-bold sm:text-3xl">{name}</h3>
+                    <p
+                      className="rotate-2 border-3 border-black px-3 py-1 text-lg font-bold tabular-nums text-black"
+                      style={{ background: color }}
+                    >
                       <span className="sr-only">Duration: </span>
                       {min}–{max} minutes
                     </p>
                   </div>
-                  <p className="mt-1 text-white/80">{text}</p>
-                  {/* solid up to the minimum length, faded up to the maximum */}
-                  <div aria-hidden className="relative mt-4 h-4 rounded-full bg-white/10">
+                  <p className="mt-2 text-lg text-[#f6f3ea]/80">{text}</p>
+                  {/* solid up to the minimum length, striped up to the maximum */}
+                  <div aria-hidden className="relative mt-5 h-9 border-3 border-[#f6f3ea]">
                     <div
-                      className="absolute inset-y-0 left-0 rounded-full opacity-35"
-                      style={{ width: `${(max / AXIS) * 100}%`, background: color }}
+                      className="stripes absolute inset-y-0 left-0"
+                      style={{ width: `${(max / AXIS) * 100}%`, color }}
                     />
                     <div
-                      className="absolute inset-y-0 left-0 rounded-full"
+                      className="absolute inset-y-0 left-0"
                       style={{ width: `${(min / AXIS) * 100}%`, background: color }}
                     />
                   </div>
                 </li>
               ))}
             </ul>
-            <div aria-hidden className="relative mt-3 h-5 text-sm tabular-nums text-white/60">
+            <div aria-hidden className="relative mt-3 h-6 font-bold tabular-nums text-[#f6f3ea]/70">
               {TICKS.map((t) => (
                 <span
                   key={t}
@@ -213,49 +226,49 @@ export default function SpeakerManual() {
           </div>
         </section>
 
-        <section id="tracks" className="scroll-mt-24">
-          <h2 className={H2}>Conference tracks</h2>
-          <p className="mt-3 max-w-2xl text-lg text-white/80">
-            Choose the track that aligns with your expertise. We welcome innovative
-            topics and fresh perspectives within these domains:
-          </p>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2">
-            {TRACKS.map(({ name, about }, i) => (
+        <div id="tracks">
+          <SidewaysRail
+            heading={
+              <>
+                <h2 className={H2}>Conference tracks</h2>
+                <p className="mt-5 max-w-2xl text-lg text-[#f6f3ea]/80">
+                  Choose the track that aligns with your expertise. We welcome
+                  innovative topics and fresh perspectives within these domains:
+                </p>
+              </>
+            }
+          >
+            {TRACKS.map(({ name, about, Icon, color }) => (
+              <TrackTicket key={name} name={name} line={about} Icon={Icon} color={color} />
+            ))}
+          </SidewaysRail>
+        </div>
+
+        <section id="benefits" className={`${WRAP} scroll-mt-28 py-20`}>
+          <h2 className={H2}>Speaker benefits</h2>
+          <ul className="mt-14 grid gap-10 md:grid-cols-3 md:gap-7">
+            {BENEFITS.map(({ title, text, Icon, color, tilt }) => (
               <li
-                key={name}
-                className="liquid flex items-stretch gap-4 rounded-2xl p-5 sm:last:odd:col-span-2"
+                key={title}
+                className={`${tilt} relative border-3 border-[#f6f3ea] bg-[#15171f] px-6 pb-8 pt-12`}
+                style={{ boxShadow: `9px 9px 0 ${color}` }}
               >
                 <span
                   aria-hidden
-                  className="w-1.5 shrink-0 rounded-full"
-                  style={{ background: GOOGLE[i % GOOGLE.length] }}
-                />
-                <div>
-                  <h3 className="text-xl font-bold">{name}</h3>
-                  <p className="text-white/75">{about}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="benefits" className="scroll-mt-24">
-          <h2 className={H2}>Speaker benefits</h2>
-          <ul className="liquid mt-8 grid divide-y divide-white/15 rounded-[2rem] md:grid-cols-3 md:divide-x md:divide-y-0">
-            {BENEFITS.map(({ title, text }) => (
-              <li key={title} className="p-6 sm:p-8">
-                <h3 className="text-xl font-bold text-[#d8b52c]">{title}</h3>
-                <p className="mt-3 leading-relaxed text-white/85">{text}</p>
+                  className="absolute -top-7 left-5 flex size-14 -rotate-6 items-center justify-center rounded-full border-3 border-black text-black"
+                  style={{ background: color }}
+                >
+                  <Icon className="size-7" />
+                </span>
+                <h3 className="text-2xl font-bold leading-tight">{title}</h3>
+                <p className="mt-3 leading-relaxed text-[#f6f3ea]/85">{text}</p>
               </li>
             ))}
           </ul>
         </section>
       </main>
 
-      <footer className="flex flex-col items-center gap-4 px-4 pb-10">
-        <p className="font-medium text-white/80">GDG DAU</p>
-        <SocialLinks />
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

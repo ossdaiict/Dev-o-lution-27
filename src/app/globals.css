@@ -7,7 +7,7 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-hanken);
+  --font-sans: var(--font-grotesk);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -128,64 +128,78 @@
     @apply font-sans;
   }
 }
-/* ---------- Landing page ---------- */
+/* ---------- Site theme ---------- */
 
-.aurora {
-  background-color: #07080d;
-  background-image:
-    radial-gradient(60% 55% at 38% 8%, rgba(10, 80, 230, 0.95), transparent 70%),
-    radial-gradient(40% 45% at 100% 55%, rgba(200, 35, 25, 0.75), transparent 70%),
-    radial-gradient(45% 50% at 100% 100%, rgba(20, 140, 60, 0.8), transparent 70%),
-    radial-gradient(40% 45% at 100% 0%, rgba(20, 130, 60, 0.55), transparent 70%),
-    radial-gradient(45% 50% at 0% 100%, rgba(250, 175, 10, 0.9), transparent 70%);
+.letter {
+  display: inline-block;
+  transition: translate 0.25s, rotate 0.25s, color 0.25s;
+}
+.letter:hover { translate: 0 -0.2em; rotate: -9deg; color: #fbbc05; }
+
+/* blocky 3D lettering, like the logo */
+.extrude {
+  text-shadow: 1px 1px #ea4335, 2px 2px #ea4335, 3px 3px #ea4335, 4px 4px #ea4335,
+    5px 5px #ea4335, 6px 6px #ea4335, 7px 7px #ea4335;
 }
 
-/* film grain to match the target design */
-.grain::after {
+/* strip of tape holding a paper card */
+.tape::before {
   content: "";
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.18;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  top: -0.75rem;
+  left: 50%;
+  width: 6rem;
+  height: 1.5rem;
+  transform: translateX(-50%) rotate(-3deg);
+  background: rgba(251, 188, 5, 0.85);
 }
 
-.glass {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.25),
-    0 8px 32px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(16px) saturate(140%);
+.stripes {
+  background-image: repeating-linear-gradient(-45deg, currentColor 0 5px, transparent 5px 11px);
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
+/* ticket with a notch punched in each side at the perforation (62% down) */
+.ticket {
+  mask:
+    radial-gradient(circle at 0 62%, transparent 14px, #000 15px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 62%, transparent 14px, #000 15px) right / 51% 100% no-repeat;
 }
-.float {
-  animation: float 6s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .float { animation: none; }
+.barcode {
+  background: repeating-linear-gradient(90deg, #000 0 3px, transparent 3px 5px, #000 5px 6px,
+    transparent 6px 11px, #000 11px 16px, transparent 16px 19px);
 }
 
-/* ---------- Liquid glass (scrolling pages) ---------- */
-
-.liquid {
-  background:
-    radial-gradient(120% 80% at 0% 0%, rgba(255, 255, 255, 0.16), transparent 45%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.09), rgba(8, 10, 20, 0.28));
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 0 24px rgba(255, 255, 255, 0.05),
-    0 12px 40px rgba(0, 0, 0, 0.28);
-  backdrop-filter: blur(22px) saturate(180%);
+.rail-section { max-width: 64rem; margin-inline: auto; padding: 5rem 1.25rem; }
+.rail { display: grid; gap: 1.75rem; margin-top: 2.5rem; }
+@media (min-width: 640px) {
+  .rail { grid-template-columns: 1fr 1fr; }
+}
+/* Keep in sync with SIDEWAYS in SidewaysRail.tsx */
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .rail-section { min-height: 100vh; padding-block: 7rem 2rem; }
+  .rail-view { overflow: hidden; }
+  .rail { display: flex; width: max-content; margin-top: 1rem; padding: 1rem 1rem 1.5rem 0.5rem; }
+  .rail > li { width: 18rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
+  .marquee { animation: marquee 40s linear infinite; }
+  .orbit { animation: orbit 9s linear infinite; }
+  .stamp { animation: orbit 18s linear infinite; }
+  .letter { animation: drop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
+  .blink { animation: blink 4s infinite; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+@keyframes drop {
+  from { transform: translateY(-1.2em) rotate(25deg); opacity: 0; }
+}
+@keyframes blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+@keyframes orbit {
+  to { transform: rotate(360deg); }
 }
