@@ -5,6 +5,13 @@ import { useEffect, useState } from "react";
 // 25 December 2026, 00:00 (visitor's local time)
 const TARGET = new Date(2026, 11, 25, 0, 0, 0).getTime();
 
+const BLOCKS = [
+  "bg-[#4285f4] -rotate-2",
+  "bg-[#ea4335] rotate-2",
+  "bg-[#fbbc05] -rotate-1",
+  "bg-[#34a853] rotate-1",
+];
+
 function parts(ms: number) {
   const s = Math.max(0, Math.floor(ms / 1000));
   return [
@@ -28,7 +35,7 @@ export function Countdown() {
 
   if (left !== null && left <= 0) {
     return (
-      <p className="glass rounded-full px-8 py-3 text-xl font-bold tracking-wide">
+      <p className="-rotate-1 border-3 border-black bg-[#34a853] px-8 py-3 text-xl font-bold text-black shadow-[6px_6px_0_#f6f3ea]">
         The wait is over 🚀
       </p>
     );
@@ -42,15 +49,15 @@ export function Countdown() {
       aria-label="Countdown to 25 December"
       className="flex gap-3 sm:gap-5"
     >
-      {items.map(({ label, value }) => (
+      {items.map(({ label, value }, i) => (
         <div
           key={label}
-          className="glass flex w-18 flex-col items-center rounded-2xl py-2 sm:w-24 sm:py-3"
+          className={`${BLOCKS[i]} flex w-18 flex-col items-center border-3 border-black py-2 text-black shadow-[5px_5px_0_#f6f3ea] sm:w-24 sm:py-3`}
         >
-          <span className="font-mono text-2xl font-bold tabular-nums sm:text-4xl">
+          <span className="text-2xl font-bold tabular-nums sm:text-4xl">
             {left === null ? "--" : String(value).padStart(2, "0")}
           </span>
-          <span className="mt-1 text-[0.65rem] font-medium uppercase tracking-widest text-white/70 sm:text-xs">
+          <span className="text-xs font-bold sm:text-sm">
             {label}
           </span>
         </div>

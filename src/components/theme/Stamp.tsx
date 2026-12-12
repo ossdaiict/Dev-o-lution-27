@@ -1,0 +1,18 @@
+/** Spinning round stamp that sits beside the planet. */
+export function Stamp() {
+  return (
+    <svg viewBox="0 0 160 160" aria-hidden className="stamp absolute -left-2 -top-6 size-28 sm:size-32">
+      <circle cx="80" cy="80" r="78" fill="#ea4335" stroke="#000" strokeWidth="3" />
+      <circle cx="80" cy="80" r="44" fill="#0c0d12" stroke="#000" strokeWidth="3" />
+      <path id="stamp-ring" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1-114 0" fill="none" />
+      <text fill="#000" fontSize="15" fontWeight="700">
+        <textPath href="#stamp-ring" textLength="352">
+          500+ developers ✦ Gandhinagar ✦
+        </textPath>
+      </text>
+      <text x="80" y="93" textAnchor="middle" fill="#fbbc05" fontSize="38" fontWeight="700">
+        ’27
+      </text>
+    </svg>
+  );
+}
