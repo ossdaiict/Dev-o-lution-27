@@ -1,7 +1,12 @@
+
 import Image from "next/image";
+import Link from "next/link";
+
 import { Countdown } from "@/components/Countdown";
 import { EvolveWord } from "@/components/EvolveWord";
 import { SocialLinks } from "@/components/SocialLinks";
+import { PhotoWall } from "@/components/PhotoWall";
+import { AboutSection } from "@/components/theme/AboutSection";
 import { FlightPath } from "@/components/home/FlightPath";
 import { BouncyText } from "@/components/theme/BouncyText";
 import { PlanetTrail } from "@/components/theme/PlanetTrail";
@@ -9,11 +14,10 @@ import { SiteNav } from "@/components/theme/SiteNav";
 import { Stamp } from "@/components/theme/Stamp";
 import { Starfield } from "@/components/theme/Starfield";
 import { Marquee } from "@/components/theme/Marquee";
-import { SidewaysRail } from "@/components/theme/SidewaysRail";
 import { SiteFooter } from "@/components/theme/SiteFooter";
-import { TrackTicket } from "@/components/theme/TrackTicket";
+import { TrackObjects } from "@/components/theme/TrackObjects";
+
 import { BLUE, RED, TRACKS, YELLOW } from "@/lib/event";
-import Link from "next/link";
 
 const NAV = [
   { label: "About", href: "#about", wide: true },
@@ -23,26 +27,43 @@ const NAV = [
   { label: "Speaker manual", href: "/speaker-manual" },
 ];
 
-// Registration date matches the countdown target in Countdown.tsx
+// Timeline milestones
 const TIMELINE = [
-  { title: "Registration opens", when: "25 December 2026", text: "Be the first to secure your spot.", color: YELLOW },
-  { title: "Speaker reveal", when: "Date to be announced", text: "Meet the industry experts joining us.", color: BLUE },
-  { title: "Event day", when: "17 January 2027", text: "Join us for a day of innovation and learning.", color: RED },
+  {
+    title: "Registration opens",
+    when: "25 December 2026",
+    text: "Be the first to secure your spot.",
+    color: YELLOW,
+  },
+  {
+    title: "Speaker reveal",
+    when: "Date to be announced",
+    text: "Meet the industry experts joining us.",
+    color: BLUE,
+  },
+  {
+    title: "Event day",
+    when: "17 January 2027",
+    text: "Join us for a day of innovation and learning.",
+    color: RED,
+  },
 ];
 
-const H2 = "text-4xl font-bold uppercase leading-none tracking-tight sm:text-6xl";
+const H2 =
+  "text-4xl font-bold uppercase leading-none tracking-tight sm:text-6xl";
+
 const WRAP = "mx-auto w-full max-w-5xl scroll-mt-28 px-5 py-20";
 
 export default function Home() {
   return (
     <div className="relative isolate flex min-h-dvh flex-col overflow-x-clip bg-[#0c0d12] text-[#f6f3ea]">
       <Starfield />
+
       <SiteNav links={NAV} />
 
       <main>
-        <section
-          className="mx-auto grid min-h-[calc(100dvh-6rem)] w-full max-w-5xl items-center gap-12 px-5 py-8 lg:grid-cols-[3fr_2fr]"
-        >
+        {/* ================= HERO SECTION ================= */}
+        <section className="mx-auto grid min-h-[calc(100dvh-6rem)] w-full max-w-5xl items-center gap-12 px-5 py-8 lg:grid-cols-[3fr_2fr]">
           <div className="flex flex-col items-start gap-6">
             <p className="inline-block -rotate-3 border-3 border-black bg-[#ea4335] px-4 py-2 font-bold text-black shadow-[5px_5px_0_#f6f3ea]">
               GDG DAU presents
@@ -57,8 +78,12 @@ export default function Home() {
                 preload
                 className="h-auto w-full max-w-xl invert"
               />
+
               <span className="mt-3 flex flex-wrap items-center gap-x-8 gap-y-4">
-                <span className="extrude text-6xl font-bold text-[#fbbc05] sm:text-7xl">2027</span>
+                <span className="extrude text-6xl font-bold text-[#fbbc05] sm:text-7xl">
+                  2027
+                </span>
+
                 <span className="tape relative rotate-2 bg-[#f6f3ea] px-5 py-2 text-2xl font-bold uppercase text-black shadow-[6px_6px_0_#34a853]">
                   <BouncyText text="Coming soon" />
                 </span>
@@ -86,76 +111,147 @@ export default function Home() {
           </div>
         </section>
 
+        {/* ================= MARQUEE ================= */}
         <Marquee items={TRACKS.map(({ name }) => name)} />
 
-        <section id="about" className={WRAP}>
-          <div className="tape relative border-3 border-black bg-[#f6f3ea] p-6 text-black shadow-[12px_12px_0_#ea4335] sm:p-12">
-            <h2 className={`${H2} inline-block -rotate-1 bg-[#0c0d12] px-4 py-3 text-[#f6f3ea]`}>
-              What is Dev-o-lution?
+        {/* ================= ABOUT SECTION ================= */}
+        <AboutSection />
+
+        {/* ================= PHOTO WALL ================= */}
+        <PhotoWall />
+
+        {/* ================= EVENT TRACKS ================= */}
+        <TrackObjects />
+
+        {/* ================= TIMELINE ================= */}
+        <section id="timeline" className={WRAP}>
+          {/* Heading */}
+          <div className="mb-16">
+            <p className="mb-4 inline-block -rotate-2 border-2 border-black bg-[#fbbc05] px-4 py-2 font-bold uppercase text-black shadow-[4px_4px_0_#f6f3ea]">
+              Our journey begins
+            </p>
+
+            <h2 className={H2}>
+              THE FLOW<span className="text-[#fbbc05]">.</span>
             </h2>
-            <div className="mt-8 max-w-3xl space-y-5 text-lg leading-relaxed sm:text-xl">
-              <p>
-                Dev-o-lution is GDG DAU&apos;s flagship tech event. It&apos;s not just a
-                conference; it&apos;s a{" "}
-                <mark className="bg-[#fbbc05] px-1">collision of ideas, code, and future tech</mark>.
-              </p>
-              <p>
-                Join us for <mark className="bg-[#9dc0fb] px-1">workshops</mark> and
-                mind-blowing talks from industry experts and community leaders.
-              </p>
-            </div>
-            <p className="mt-8 inline-block rotate-1 border-3 border-black bg-[#34a853] px-4 py-2 text-xl font-bold">
-              Where coding meets chaos and creativity
+
+            <p className="mt-5 max-w-xl text-lg text-[#f6f3ea]/75">
+              From the first registration to the big day.
+              Follow our journey to Dev-o-lution 2027.
             </p>
           </div>
-        </section>
 
-        <div id="tracks" className="scroll-mt-8">
-          <SidewaysRail
-            heading={
-              <>
-                <h2 className={H2}>Event tracks</h2>
-                <p className="mt-5 max-w-2xl text-lg text-[#f6f3ea]/80">
-                  Choose your adventure and dive deep into cutting-edge tech.
-                </p>
-              </>
-            }
-          >
-            {TRACKS.map(({ name, pitch, Icon, color }) => (
-              <TrackTicket key={name} name={name} line={pitch} Icon={Icon} color={color} />
-            ))}
-          </SidewaysRail>
-        </div>
-
-        <section id="timeline" className={WRAP}>
-          <h2 className={H2}>The flow</h2>
+          {/* Rocket Timeline */}
           <FlightPath>
-            <ol className="space-y-14">
-              {TIMELINE.map(({ title, when, text, color }) => (
+            <ol className="relative space-y-16 pb-12 pt-8 md:space-y-24">
+              {TIMELINE.map(({ title, when, text, color }, index) => (
                 <li
                   key={title}
-                  className="max-w-xl border-3 border-[#f6f3ea] bg-[#15171f] p-6 odd:-rotate-1 even:rotate-1 md:even:ml-auto"
-                  style={{ boxShadow: `10px 10px 0 ${color}` }}
+                  className="relative grid grid-cols-[38px_minmax(0,1fr)] items-center md:grid-cols-[1fr_64px_1fr]"
                 >
-                  <p className="inline-block border-2 border-black px-3 py-1 font-bold text-black" style={{ background: color }}>
-                    {when}
-                  </p>
-                  <h3 className="mt-4 text-3xl font-bold">{title}</h3>
-                  <p className="mt-2 text-lg text-[#f6f3ea]/80">{text}</p>
+                  {/* Milestone marker */}
+                  <div className="relative z-10 col-start-1 row-start-1 flex justify-center md:col-start-2">
+                    <span
+                      className="h-5 w-5 rounded-full border-[4px] border-[#0c0d12] shadow-[0_0_0_2px_#f6f3ea]"
+                      style={{ backgroundColor: color }}
+                    />
+                  </div>
+
+                  {/* Timeline card */}
+                  <article
+                    className={`group relative col-start-2 row-start-1 overflow-hidden border-2 border-[#f6f3ea] bg-[#15171f] p-5 transition-all duration-300 hover:-translate-y-2 sm:p-8 md:col-start-auto md:w-full ${
+                      index % 2 === 0
+                        ? "md:col-start-1 md:row-start-1 md:text-right"
+                        : "md:col-start-3 md:row-start-1 md:text-left"
+                    }`}
+                    style={{
+                      boxShadow: `7px 7px 0 ${color}`,
+                    }}
+                  >
+                    {/* Milestone number */}
+                    <span className="absolute right-3 top-2 text-6xl font-black text-white/[0.06]">
+                      0{index + 1}
+                    </span>
+
+                    {/* Date */}
+                    <div
+                      className={`relative mb-5 ${
+                        index % 2 === 0 ? "md:ml-auto" : ""
+                      }`}
+                    >
+                      <p
+                        className="text-xs font-black uppercase tracking-[0.22em]"
+                        style={{ color }}
+                      >
+                        MILESTONE 0{index + 1}
+                      </p>
+
+                      <h3
+                        className="mt-2 text-3xl font-black uppercase leading-[0.95] tracking-tight sm:text-4xl lg:text-5xl"
+                        style={{ color }}
+                      >
+                        {when}
+                      </h3>
+                    </div>
+
+                    {/* Divider */}
+                    <div
+                      className={`mb-5 h-1 w-14 transition-all duration-500 group-hover:w-24 ${
+                        index % 2 === 0 ? "md:ml-auto" : ""
+                      }`}
+                      style={{ backgroundColor: color }}
+                    />
+
+                    {/* Event title */}
+                    <h4 className="text-xl font-black uppercase tracking-tight sm:text-2xl">
+                      {title}
+                    </h4>
+
+                    {/* Description */}
+                    <p className="mt-3 text-sm leading-relaxed text-[#f6f3ea]/70 sm:text-base">
+                      {text}
+                    </p>
+
+                    {/* Bottom decoration */}
+                    <div className="mt-6 flex items-center justify-between">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#f6f3ea]/40">
+                        DEV-O-LUTION 2027
+                      </span>
+
+                      <span
+                        className="text-xl transition-transform duration-300 group-hover:translate-x-1"
+                        style={{ color }}
+                      >
+                        →
+                      </span>
+                    </div>
+                  </article>
                 </li>
               ))}
             </ol>
           </FlightPath>
         </section>
 
+        {/* ================= SPEAKERS ================= */}
         <section id="speakers" className={WRAP}>
           <h2 className={H2}>The lineup</h2>
+
           <div className="mt-10 flex flex-col items-center gap-5 border-3 border-dashed border-[#f6f3ea]/60 bg-[#15171f] px-6 py-12 text-center">
-            <p aria-hidden className="extrude text-8xl font-bold text-[#fbbc05]">?</p>
-            <h3 className="text-3xl font-bold">Our 2027 speakers are still in orbit</h3>
+            <p
+              aria-hidden
+              className="extrude text-8xl font-bold text-[#fbbc05]"
+            >
+              ?
+            </p>
+
+            <h3 className="text-3xl font-bold">
+              Our 2027 speakers are still in orbit
+            </h3>
+
             <p className="max-w-md text-lg text-[#f6f3ea]/80">
               The lineup will appear here once it is announced.
             </p>
+
             <Link
               href="/speaker-manual"
               className="border-3 border-black bg-[#34a853] px-6 py-3 text-xl font-bold text-black shadow-[6px_6px_0_#f6f3ea] hover:-translate-y-1"
@@ -166,6 +262,7 @@ export default function Home() {
         </section>
       </main>
 
+      {/* ================= FOOTER ================= */}
       <SiteFooter />
     </div>
   );
