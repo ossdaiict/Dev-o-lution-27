@@ -45,7 +45,7 @@ export function EvolveWord() {
       Ready to{" "}
       <span
         aria-live="off"
-        className="inline-block min-w-[5.5ch] text-left font-mono font-bold text-[#d8b52c]"
+        className="inline-block min-w-[5.5ch] text-left font-mono font-bold text-[#fbbc05]"
       >
         {text}
       </span>

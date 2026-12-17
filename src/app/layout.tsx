@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { Hanken_Grotesk, Geist_Mono } from "next/font/google";
+import { Space_Grotesk, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Loader } from "@/components/theme/Loader";
+import { ScrollProgress } from "@/components/ScrollProgress";
 
-const hanken = Hanken_Grotesk({
-  variable: "--font-hanken",
+const grotesk = Space_Grotesk({
+  variable: "--font-grotesk",
   subsets: ["latin"],
 });
 
@@ -21,9 +23,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${hanken.variable} ${geistMono.variable} dark h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${grotesk.variable} ${geistMono.variable} dark h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <head>
+  <style>{`
+    * {
+      cursor: url('https://cdn.cursors-4u.net/previews/rocket-ship-7cdb857c-32.webp') 32 32, auto !important;
+    }
+  `}</style>
+</head>
+      <body className="min-h-full flex flex-col">
+  <ScrollProgress />
+  <Loader />
+  {children}
+</body>
     </html>
   );
 }
