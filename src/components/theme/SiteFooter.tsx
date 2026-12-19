@@ -67,7 +67,7 @@ function ContactUs() {
 export function SiteFooter() {
   return (
     <footer className="border-t-3 border-[#f6f3ea] bg-[#0c0d12] px-5 py-10 sm:mt-16 sm:py-12">
-      <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-5">
+      <div data-stagger className="mx-auto flex w-full max-w-5xl flex-col items-center gap-5">
         <ContactUs />
         <p className="mt-4 flex items-center gap-3 text-xl font-bold">
           <GdgMark className="h-8 w-auto" />

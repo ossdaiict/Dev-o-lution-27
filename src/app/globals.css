@@ -154,19 +154,24 @@
   background: rgba(251, 188, 5, 0.85);
 }
 
+/* marker-pen highlight: a background that can be swept across the words (see ScrollReveals) */
+.highlight {
+  background: linear-gradient(#fbbc05, #fbbc05) no-repeat 0 0 / 100% 100%;
+  color: inherit;
+}
+
 .stripes {
   background-image: repeating-linear-gradient(-45deg, currentColor 0 5px, transparent 5px 11px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .marquee { animation: marquee 40s linear infinite; }
   .orbit { animation: orbit 9s linear infinite; }
   .letter { animation: drop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
+  /* the hero intro (HeroIntro) holds the letters back until their card is on screen */
+  html[data-intro="pending"] .letter { animation-play-state: paused; }
   .blink { animation: blink 4s infinite; transform-box: fill-box; transform-origin: center; }
-}
-@keyframes marquee {
-  to { transform: translateX(-50%); }
+  .stamp-spin { animation: orbit 40s linear infinite; transform-origin: 80px 80px; }
 }
 @keyframes drop {
   from { transform: translateY(-1.2em) rotate(25deg); opacity: 0; }
@@ -179,112 +184,8 @@
   to { transform: rotate(360deg); }
 }
 
-
-/* ---------- DEV-O-LUTION 2027 ANIMATIONS ---------- */
-
-/* Animated navbar entrance */
-@keyframes navbarReveal {
-  from {
-    opacity: 0;
-    transform: translateY(-25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.navbar-reveal {
-  animation: navbarReveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Animated navigation underline */
-.nav-link {
-  position: relative;
-  transition: color 0.3s ease;
-}
-
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -7px;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #f5c842, #ffffff);
-  box-shadow: 0 0 10px rgba(245, 200, 66, 0.7);
-  transition: width 0.4s ease;
-}
-
-.nav-link:hover::after {
-  width: 100%;
-}
-
-/* Planet orbital animation */
-@keyframes planetOrbit {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.planet-orbit {
-  transform-origin: center;
-  animation: planetOrbit 18s linear infinite;
-}
-
-/* Glowing button effect */
-.glow-button {
-  position: relative;
-  overflow: hidden;
-  transition: all 0.4s ease;
-}
-
-.glow-button:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    0 0 15px rgba(255, 255, 255, 0.2),
-    0 0 35px rgba(40, 110, 255, 0.3);
-}
-
-/* Hero content reveal */
-@keyframes heroReveal {
-  from {
-    opacity: 0;
-    transform: translateY(35px);
-    filter: blur(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-.hero-reveal {
-  animation: heroReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.hero-delay-1 { animation-delay: 0.2s; }
-.hero-delay-2 { animation-delay: 0.4s; }
-.hero-delay-3 { animation-delay: 0.6s; }
-.hero-delay-4 { animation-delay: 0.8s; }
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .navbar-reveal,
-  .planet-orbit,
-  .hero-reveal {
-    animation: none !important;
-  }
-
-  .nav-link::after {
-    transition: none;
-  }
-
-  .glow-button {
-    transition: none;
-  }
+/* one focus ring for every control: thick, yellow and clear of the element's own border */
+:focus-visible {
+  outline: 3px solid #fbbc05;
+  outline-offset: 3px;
 }
