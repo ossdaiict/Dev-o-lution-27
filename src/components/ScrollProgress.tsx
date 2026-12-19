@@ -49,17 +49,12 @@ export function ScrollProgress() {
   }, []);
 
   return (
-    <div className="fixed left-0 top-0 z-[9999] h-[3px] w-full bg-white/15">
+    // the one reading-progress bar for every page: four hard bands, like the rest of the theme
+    <div aria-hidden className="fixed inset-x-0 top-0 z-40 h-1.5">
       <div
         ref={progressRef}
-        className="h-full w-full origin-left"
-        style={{
-          transform: "scaleX(0)",
-          background:
-            "linear-gradient(90deg, #4285F4 0%, #EA4335 35%, #FBBC05 68%, #34A853 100%)",
-          boxShadow: "0 0 10px rgba(66, 133, 244, 0.5)",
-          willChange: "transform",
-        }}
+        className="h-full w-full origin-left bg-[linear-gradient(90deg,#4285f4_25%,#ea4335_25%_50%,#fbbc05_50%_75%,#34a853_75%)] will-change-transform"
+        style={{ transform: "scaleX(0)" }}
       />
     </div>
   );

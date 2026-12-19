@@ -66,6 +66,13 @@ export const TRACKS = [
   },
 ];
 
+/** When and where, as shown in the hero. */
+export const EVENT = {
+  date: "17 January 2027",
+  dateTime: "2027-01-17",
+  city: "Gandhinagar",
+};
+
 /** Public contact details, shown in the site footer. */
 export const CONTACT = {
   email: "devolution.gdg.daiict@gmail.com",

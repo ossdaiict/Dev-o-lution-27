@@ -35,6 +35,7 @@ function Planet() {
       type="button"
       onClick={poke}
       aria-label="Poke the planet"
+      data-hero="planet"
       className="group pointer-events-auto relative block aspect-square w-full cursor-pointer rounded-full"
     >
       <svg viewBox="0 0 200 200" fill="none" className="size-full" aria-hidden>
@@ -76,13 +77,11 @@ function Planet() {
 export function PlanetTrail() {
   const dock = useRef<HTMLDivElement>(null);
   const flyer = useRef<HTMLDivElement>(null);
-  const bar = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const home = dock.current;
     const ship = flyer.current;
-    const progressBar = bar.current;
-    if (!home || !ship || !progressBar) return;
+    if (!home || !ship) return;
 
     const wide = window.matchMedia(
       "(min-width: 1280px) and (prefers-reduced-motion: no-preference)",
@@ -93,7 +92,6 @@ export function PlanetTrail() {
       raf = 0;
       const { clientWidth, clientHeight, scrollHeight } = document.documentElement;
       const progress = Math.min(1, window.scrollY / Math.max(1, scrollHeight - clientHeight));
-      progressBar.style.transform = `scaleX(${progress})`;
 
       home.style.visibility = wide.matches ? "hidden" : "visible";
       ship.style.display = wide.matches ? "block" : "none";
@@ -145,11 +143,6 @@ export function PlanetTrail() {
 
   return (
     <>
-      <div
-        ref={bar}
-        aria-hidden
-        className="fixed inset-x-0 top-0 z-40 h-1.5 origin-left scale-x-0 bg-[linear-gradient(90deg,#4285f4_25%,#ea4335_25%_50%,#fbbc05_50%_75%,#34a853_75%)]"
-      />
       <div ref={dock} className="w-full text-[#4285f4] max-sm:hidden">
         <Planet />
       </div>

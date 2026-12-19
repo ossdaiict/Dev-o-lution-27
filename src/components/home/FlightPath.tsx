@@ -1,93 +1,109 @@
-
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import { Rocket } from "lucide-react";
+import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/motion";
 
-export function FlightPath({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const container = useRef<HTMLDivElement>(null);
-  const rocket = useRef<HTMLDivElement>(null);
+/** Where on screen (from the top) the rocket sits while the timeline scrolls past it. */
+const ROCKET_LINE = "62%";
 
-  useEffect(() => {
-    const element = container.current;
-    const rocketElement = rocket.current;
+/**
+ * The timeline's flight path. Scrolling flies the rocket down the line and paints the trail
+ * behind it; each `data-milestone` child brings in its card as it scrolls into view and, when
+ * the rocket reaches it, lights its marker and sends a ring out from its `data-ping`.
+ * With reduced motion the path is simply drawn complete.
+ */
+export function FlightPath({ children }: { children: React.ReactNode }) {
+  const root = useRef<HTMLDivElement>(null);
 
-    if (!element || !rocketElement) return;
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+      mm.add(MOTION_OK, () => {
+        const path = root.current!;
+        const rocket = path.querySelector<HTMLElement>("[data-rocket]")!;
+        const nose = path.querySelector<HTMLElement>("[data-rocket-icon]")!;
+        const turn = gsap.quickTo(nose, "rotation", { duration: 0.35, ease: "back.out(2)" });
 
-    let frame = 0;
+        // the trail is uncovered rather than stretched, so its colour bands stay level with their milestones
+        gsap.set("[data-trail]", { clipPath: "inset(0 0 100% 0)" });
 
-    const update = () => {
-      const height = element.offsetHeight;
-      const rect = element.getBoundingClientRect();
+        gsap
+          .timeline({
+            defaults: { ease: "none" },
+            scrollTrigger: {
+              trigger: path,
+              start: `top ${ROCKET_LINE}`,
+              end: `bottom ${ROCKET_LINE}`,
+              scrub: 0.5,
+              invalidateOnRefresh: true,
+              // the rocket points the way you are scrolling
+              onUpdate: (self) => turn(self.direction === 1 ? 135 : -45),
+            },
+          })
+          .to("[data-trail]", { clipPath: "inset(0 0 0% 0)" }, 0)
+          .to(rocket, { y: () => path.offsetHeight }, 0);
 
-      const progress = reducedMotion
-        ? 1
-        : Math.min(
-            1,
-            Math.max(
-              0,
-              (window.innerHeight * 0.72 - rect.top) /
-                (rect.height + window.innerHeight * 0.28)
-            )
-          );
+        gsap.utils.toArray<HTMLElement>("[data-milestone]", path).forEach((stop) => {
+          const marker = stop.querySelector<HTMLElement>("[data-marker]")!;
+          const card = stop.querySelector<HTMLElement>("[data-card]")!;
+          const ping = stop.querySelector<HTMLElement>("[data-ping]");
+          // cards fly in from their own side of the line
+          const fromLeft = card.getBoundingClientRect().left < marker.getBoundingClientRect().left;
 
-      const position = 20 + progress * Math.max(0, height - 40);
+          gsap.set(marker, { scale: 0.45, opacity: 0.45 });
+          gsap.from(card, {
+            x: fromLeft ? -70 : 70,
+            autoAlpha: 0,
+            duration: 0.7,
+            ease: "power3.out",
+            scrollTrigger: { trigger: card, start: "top 85%", once: true },
+          });
 
-      rocketElement.style.top = `${position}px`;
-    };
-
-    const scheduleUpdate = () => {
-      if (frame) return;
-
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        update();
+          ScrollTrigger.create({
+            trigger: marker,
+            start: `center ${ROCKET_LINE}`,
+            onEnter: () => {
+              gsap.to(marker, { scale: 1, opacity: 1, duration: 0.7, ease: "elastic.out(1, 0.4)", overwrite: true });
+              if (ping) {
+                gsap.fromTo(
+                  ping,
+                  { scale: 1, opacity: 0.9 },
+                  { scale: 4.5, opacity: 0, duration: 0.9, ease: "power2.out", overwrite: true },
+                );
+              }
+            },
+            onLeaveBack: () => gsap.to(marker, { scale: 0.45, opacity: 0.45, duration: 0.25, overwrite: true }),
+          });
+        });
       });
-    };
-
-    update();
-
-    window.addEventListener("scroll", scheduleUpdate, {
-      passive: true,
-    });
-
-    window.addEventListener("resize", scheduleUpdate);
-
-    return () => {
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
+    },
+    { scope: root },
+  );
 
   return (
-    <div ref={container} className="relative w-full">
-      {/* Vertical space trail */}
+    <div ref={root} className="relative w-full">
+      {/* the route still to fly */}
       <div
-        aria-hidden="true"
-        className="absolute bottom-0 left-[18px] top-0 w-[3px] -translate-x-1/2 bg-gradient-to-b from-[#fbbc05] via-[#4285f4] to-[#ea4335] opacity-70 md:left-1/2"
+        aria-hidden
+        className="absolute bottom-0 left-[18px] top-0 -translate-x-1/2 border-l-3 border-dashed border-[#f6f3ea]/25 md:left-1/2"
       />
 
-      {/* Dotted trail overlay */}
+      {/* the trail already flown */}
       <div
-        aria-hidden="true"
-        className="absolute bottom-0 left-[18px] top-0 -translate-x-1/2 border-l-2 border-dashed border-[#f6f3ea]/30 md:left-1/2"
+        data-trail
+        aria-hidden
+        className="absolute bottom-0 left-[18px] top-0 w-[5px] -translate-x-1/2 bg-[linear-gradient(#fbbc05_0_33.3%,#4285f4_33.3%_66.6%,#ea4335_66.6%)] md:left-1/2"
       />
 
-      {/* Travelling rocket */}
+      {/* the rocket itself */}
       <div
-        ref={rocket}
-        aria-label="Rocket travelling down the event timeline"
-        className="pointer-events-none absolute left-[18px] z-20 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#0c0d12] bg-[#fbbc05] text-2xl shadow-[0_0_22px_rgba(251,188,5,0.55)] transition-[top] duration-100 ease-out md:left-1/2"
+        data-rocket
+        aria-hidden
+        className="pointer-events-none absolute left-[18px] top-0 z-20 -ml-6 -mt-6 flex size-12 items-center justify-center rounded-full border-3 border-black bg-[#fbbc05] text-black shadow-[3px_3px_0_#f6f3ea] motion-reduce:hidden md:left-1/2"
       >
-       <span className="inline-block rotate-[135deg]">🚀</span>
+        <Rocket data-rocket-icon className="size-6" style={{ transform: "rotate(135deg)" }} />
       </div>
 
       {children}

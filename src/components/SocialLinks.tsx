@@ -37,7 +37,8 @@ export function SocialLinks() {
             rel="noopener noreferrer"
             aria-label={name}
             title={name}
-            className="flex size-11 items-center min-[360px]:size-13 justify-center border-2 border-[#f6f3ea] shadow-[4px_4px_0_#fbbc05] transition sm:size-10 hover:-translate-y-1 hover:bg-[#fbbc05] hover:text-black"
+            data-magnetic="0.4"
+            className="flex size-11 items-center min-[360px]:size-13 justify-center border-2 border-[#f6f3ea] shadow-[4px_4px_0_#fbbc05] transition-[translate,background-color,color] sm:size-10 hover:-translate-y-1 hover:bg-[#fbbc05] hover:text-black"
           >
             <svg viewBox="0 0 24 24" fill="currentColor" className="size-6 sm:size-5" aria-hidden>
               <path d={path} />
