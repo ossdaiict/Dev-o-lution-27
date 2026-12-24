@@ -62,7 +62,7 @@ const TEAMS: { name: string; color: string; className: string; members: string[]
     className: "",
     members: [
       "Pal Savani",
-      "Manav Patel",
+      "Manav Chauhan",
       "Dhyey Patel",
       "Tanish Patel",
       "Foram Patel",
@@ -151,11 +151,10 @@ export function TeamSection() {
                   {team.members.map((member) => (
                     <li
                       key={member}
-                      className={`border-2 border-[#f6f3ea]/25 font-medium text-[#f6f3ea]/85 transition-colors group-hover:border-[var(--accent)] ${
-                        team.wide
+                      className={`border-2 border-[#f6f3ea]/25 font-medium text-[#f6f3ea]/85 transition-colors group-hover:border-[var(--accent)] ${team.wide
                           ? "px-3 py-1.5 text-sm min-[360px]:text-base sm:whitespace-nowrap sm:text-lg lg:px-3.5 lg:text-xl"
                           : "px-2.5 py-1 text-sm sm:text-base"
-                      }`}
+                        }`}
                     >
                       {member}
                     </li>

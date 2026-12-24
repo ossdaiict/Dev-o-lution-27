@@ -18,6 +18,9 @@ import { TrackObjects } from "@/components/theme/TrackObjects";
 
 import { BLUE, RED, TRACKS, YELLOW } from "@/lib/event";
 
+const REGISTER_URL =
+  "https://unstop.com/p/devolution-devolution-google-developers-group-dau-1872417?lb=4B4kkdta&utm_medium=Share&utm_source=conferences&utm_campaign=Dscdau58565";
+
 const NAV = [
   { label: "About", href: "#about", wide: true },
   { label: "Tracks", href: "#tracks", wide: true },
@@ -93,13 +96,14 @@ export default function Home() {
 
             <EvolveWord />
 
-            <button
-              type="button"
-              disabled
-              className="cursor-not-allowed border-3 border-dashed border-[#f6f3ea]/70 px-5 py-3 text-base font-bold text-[#f6f3ea]/80 min-[360px]:px-6 min-[360px]:text-lg"
+            <a
+              href={REGISTER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border-3 border-black bg-[#fbbc05] px-5 py-3 text-base font-bold text-black shadow-[5px_5px_0_#f6f3ea] transition hover:translate-x-1 hover:translate-y-1 hover:shadow-none min-[360px]:px-6 min-[360px]:text-lg"
             >
-              Registration opening soon
-            </button>
+              Register now
+            </a>
 
             <SocialLinks />
           </div>
