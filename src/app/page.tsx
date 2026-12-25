@@ -86,8 +86,8 @@ export default function Home() {
                   2027
                 </span>
 
-                <span className="tape relative rotate-2 bg-[#f6f3ea] px-5 py-2 text-2xl font-bold uppercase text-black shadow-[6px_6px_0_#34a853]">
-                  <BouncyText text="Coming soon" />
+                <span className="tape relative rotate-2 whitespace-nowrap bg-[#f6f3ea] px-4 py-2 text-xl font-bold sm:px-5 sm:text-2xl uppercase text-black shadow-[6px_6px_0_#34a853]">
+                  <BouncyText text="17th January 2027" />
                 </span>
               </span>
             </h1>
