@@ -1,43 +1,50 @@
-import type { Metadata } from "next";
-import { Space_Grotesk, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { Loader } from "@/components/theme/Loader";
 import { ScrollProgress } from "@/components/ScrollProgress";
 
-const grotesk = Space_Grotesk({
-  variable: "--font-grotesk",
-  subsets: ["latin"],
+// Self-hosted, so neither the build nor the visitor depends on Google Fonts.
+// Lilita One shares the squat, hand-cut shapes of the Dev-o-lution wordmark.
+const display = localFont({
+  src: "../fonts/lilita-one.woff2",
+  weight: "400",
+  variable: "--font-lilita",
 });
 
-const geistMono = Geist_Mono({
+const text = localFont({
+  src: "../fonts/hanken-grotesk.woff2",
+  weight: "100 900",
+  variable: "--font-hanken",
+});
+
+const mono = localFont({
+  src: "../fonts/geist-mono.woff2",
+  weight: "100 900",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
   title: "Dev-o-lution 2027 | GDG DAU",
-  description: "GDG DAU presents Dev-o-lution 2027.",
+  description:
+    "GDG DAU's flagship tech event. Talks, workshops and seven tracks in Gandhinagar on 17 January 2027.",
 };
+
+export const viewport: Viewport = { themeColor: "#0c0d12", colorScheme: "dark" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${grotesk.variable} ${geistMono.variable} dark h-full antialiased`}
+      className={`${display.variable} ${text.variable} ${mono.variable} dark h-full antialiased`}
     >
-      <head>
-  <style>{`
-    * {
-      cursor: url('https://cdn.cursors-4u.net/previews/rocket-ship-7cdb857c-32.webp') 32 32, auto !important;
-    }
-  `}</style>
-</head>
-      <body className="min-h-full flex flex-col">
-  <ScrollProgress />
-  <Loader />
-  {children}
-</body>
+      <body className="flex min-h-full flex-col">
+        <ScrollProgress />
+        <Loader />
+        {children}
+      </body>
     </html>
   );
 }

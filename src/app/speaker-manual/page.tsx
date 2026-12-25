@@ -17,6 +17,9 @@ import { HeroPlanet } from "@/components/theme/HeroPlanet";
 import { Starfield } from "@/components/theme/Starfield";
 import { BouncyText } from "@/components/theme/BouncyText";
 import { TrackObjects } from "@/components/theme/TrackObjects";
+import { SectionHeading } from "@/components/theme/SectionHeading";
+import { PointerPlay } from "@/components/motion/PointerPlay";
+import { ScrollReveals } from "@/components/motion/ScrollReveals";
 import { StickerBoard } from "@/components/speaker-manual/StickerBoard";
 import { BLUE, GREEN, RED, TRACKS, YELLOW } from "@/lib/event";
 
@@ -86,15 +89,15 @@ const BENEFITS = [
   },
 ];
 
-const H2 =
-  "text-3xl font-bold uppercase leading-none tracking-tight [overflow-wrap:anywhere] min-[400px]:text-4xl sm:text-6xl";
 const WRAP = "mx-auto w-full max-w-5xl px-5";
 
 export default function SpeakerManual() {
   return (
     <div className="relative isolate flex-1 overflow-x-clip bg-[#0c0d12] text-[#f6f3ea]">
       <Starfield />
-      <SiteNav links={NAV} collapse />
+      <ScrollReveals />
+      <PointerPlay />
+      <SiteNav links={NAV} />
 
       <main>
         <section
@@ -105,7 +108,7 @@ export default function SpeakerManual() {
               Calling all speakers
             </p>
             <h1 className="mt-6 sm:mt-8">
-              <span className="block text-3xl font-bold uppercase leading-[1.05] tracking-tight min-[400px]:text-4xl sm:text-6xl">
+              <span className="block font-display text-4xl leading-[1.05] min-[400px]:text-5xl lg:text-[3.4rem]">
                 <BouncyText text="Share your expertise at" />
               </span>
               <Image
@@ -116,7 +119,7 @@ export default function SpeakerManual() {
                 preload
                 className="mt-5 h-auto w-full max-w-xl invert"
               />
-              <span className="extrude mt-3 block text-5xl font-bold text-[#fbbc05] min-[400px]:text-6xl sm:text-8xl">
+              <span className="extrude mt-3 block font-display text-6xl text-[#fbbc05] sm:text-8xl">
                 2027
               </span>
             </h1>
@@ -129,9 +132,9 @@ export default function SpeakerManual() {
 
         <Marquee items={TRACKS.map(({ name }) => name)} />
 
-        <section className={`${WRAP} py-12 sm:py-20`}>
+        <section className={`${WRAP} py-16 sm:py-24`}>
           <div className="tape relative border-3 border-black bg-[#f6f3ea] p-5 text-black shadow-[8px_8px_0_#ea4335] sm:p-12 sm:shadow-[12px_12px_0_#ea4335]">
-            <h2 className={`${H2} inline-block -rotate-1 bg-[#0c0d12] px-3 py-2 text-[#f6f3ea] sm:px-4 sm:py-3`}>
+            <h2 className="inline-block -rotate-1 bg-[#0c0d12] px-4 py-3 font-display text-3xl leading-tight text-[#f6f3ea] min-[400px]:text-4xl sm:text-5xl">
               Your expertise matters
             </h2>
             <div className="mt-6 max-w-3xl space-y-5 text-base leading-relaxed min-[400px]:text-lg sm:mt-8 sm:text-xl">
@@ -151,8 +154,8 @@ export default function SpeakerManual() {
           </div>
         </section>
 
-        <section className={`${WRAP} py-12 text-center sm:py-20`}>
-          <h2 className={H2}>Your audience</h2>
+        <section className={`${WRAP} py-16 text-center sm:py-24`}>
+          <SectionHeading title="Your audience" color={RED} align="center" />
           <p className="mx-auto mt-5 max-w-xl text-lg text-[#f6f3ea]/80">
             You&apos;ll be presenting to an eager audience of passionate technologists,
             including:
@@ -174,14 +177,14 @@ export default function SpeakerManual() {
           </StickerBoard>
         </section>
 
-        <section id="formats" className={`${WRAP} scroll-mt-28 py-12 sm:py-20`}>
-          <h2 className={H2}>Session formats</h2>
+        <section id="formats" className={`${WRAP} scroll-mt-28 py-16 sm:py-24`}>
+          <SectionHeading title="Session formats" color={GREEN} />
           <div className="mt-8 border-3 border-[#f6f3ea] bg-[#15171f] p-5 shadow-[8px_8px_0_#34a853] sm:mt-10 sm:p-10 sm:shadow-[12px_12px_0_#34a853]">
             <ul className="space-y-10 sm:space-y-12">
               {FORMATS.map(({ name, min, max, color, text }) => (
                 <li key={name}>
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <h3 className="text-2xl font-bold sm:text-3xl">{name}</h3>
+                    <h3 className="font-display text-3xl">{name}</h3>
                     <p
                       className="rotate-2 border-3 border-black px-3 py-1 text-base font-bold sm:text-lg tabular-nums text-black"
                       style={{ background: color }}
@@ -223,13 +226,12 @@ export default function SpeakerManual() {
         </section>
 
         <TrackObjects
-          eyebrow="Pick your stage"
           title="Conference tracks"
           description="Choose the track that aligns with your expertise. We welcome innovative topics and fresh perspectives within these domains."
         />
 
-        <section id="benefits" className={`${WRAP} scroll-mt-28 py-12 sm:py-20`}>
-          <h2 className={H2}>Speaker benefits</h2>
+        <section id="benefits" className={`${WRAP} scroll-mt-28 py-16 sm:py-24`}>
+          <SectionHeading title="Speaker benefits" color={YELLOW} />
           <ul className="mt-12 grid gap-10 sm:mt-14 md:grid-cols-3 md:gap-7">
             {BENEFITS.map(({ title, text, Icon, color, tilt }) => (
               <li
@@ -244,7 +246,7 @@ export default function SpeakerManual() {
                 >
                   <Icon className="size-7" />
                 </span>
-                <h3 className="text-2xl font-bold leading-tight">{title}</h3>
+                <h3 className="font-display text-3xl leading-none">{title}</h3>
                 <p className="mt-3 leading-relaxed text-[#f6f3ea]/85">{text}</p>
               </li>
             ))}
