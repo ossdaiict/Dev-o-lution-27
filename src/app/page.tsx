@@ -133,7 +133,7 @@ export default function Home() {
                     target="_blank"
                     rel="noopener noreferrer"
                     data-magnetic
-                    className={`${BUTTON} justify-center whitespace-nowrap bg-[#fbbc05] text-xl max-[389px]:px-2 sm:text-3xl`}
+                    className={`${BUTTON} justify-center whitespace-nowrap bg-[#fbbc05] text-xl max-[389px]:px-2 max-[389px]:text-lg`}
                   >
                     Register now
                   </a>
