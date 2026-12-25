@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-// 25 December 2026, 00:00 (visitor's local time)
-const TARGET = new Date(2026, 11, 25, 0, 0, 0).getTime();
+// Event day: 17 January 2027, 00:00 (visitor's local time)
+const TARGET = new Date(2027, 0, 17, 0, 0, 0).getTime();
 
 const BLOCKS = [
   "bg-[#4285f4] -rotate-2",
@@ -46,7 +46,7 @@ export function Countdown() {
   return (
     <div
       role="timer"
-      aria-label="Countdown to 25 December"
+      aria-label="Countdown to 17 January 2027"
       className="flex w-full max-w-[24rem] gap-2.5 sm:w-auto sm:max-w-none sm:gap-5"
     >
       {items.map(({ label, value }, i) => (
