@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { animate } from "animejs";
+import { prefersReducedMotion } from "@/lib/motion";
 
 // Event day: 17 January 2027, 00:00 (visitor's local time)
 const TARGET = new Date(2027, 0, 17, 0, 0, 0).getTime();
@@ -22,6 +24,34 @@ function parts(ms: number) {
   ];
 }
 
+/** One character of the clock. Rolls in from above whenever it changes; unchanged digits stay still. */
+function Digit({ char }: { char: string }) {
+  const el = useRef<HTMLSpanElement>(null);
+  const shown = useRef(char);
+
+  useEffect(() => {
+    if (shown.current === char) return;
+    shown.current = char;
+    if (!el.current || prefersReducedMotion()) return;
+
+    const roll = animate(el.current, {
+      y: { from: "-0.75em" },
+      opacity: { from: 0 },
+      duration: 420,
+      ease: "outBack(2.2)",
+    });
+    return () => void roll.cancel();
+  }, [char]);
+
+  return (
+    <span className="inline-block overflow-hidden align-bottom">
+      <span ref={el} className="inline-block">
+        {char}
+      </span>
+    </span>
+  );
+}
+
 export function Countdown() {
   // null until mounted, so server and client markup match
   const [left, setLeft] = useState<number | null>(null);
@@ -35,8 +65,11 @@ export function Countdown() {
 
   if (left !== null && left <= 0) {
     return (
-      <p className="-rotate-1 border-3 border-black bg-[#34a853] px-8 py-3 text-xl font-bold text-black shadow-[6px_6px_0_#f6f3ea]">
-        The wait is over 🚀
+      <p
+        data-hero="rise"
+        className="-rotate-1 border-3 border-black bg-[#34a853] px-8 py-3 text-xl font-bold text-black shadow-[6px_6px_0_#f6f3ea]"
+      >
+        Registration is open 🚀
       </p>
     );
   }

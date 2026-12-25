@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type * as Three from "three";
+import { announceLoaderExit } from "@/lib/loader-signal";
 
 // Start fetching three.js as soon as this module runs, not after hydration.
 const threeModule: Promise<typeof Three> | null =
@@ -181,7 +182,10 @@ export function Loader() {
     const label = status.current;
 
     if (!host || !canvas || !ctx || !label || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const raf = requestAnimationFrame(() => setDone(true));
+      const raf = requestAnimationFrame(() => {
+        announceLoaderExit();
+        setDone(true);
+      });
       return () => cancelAnimationFrame(raf);
     }
 
@@ -193,6 +197,7 @@ export function Loader() {
       if (stopped) return;
       stopped = true;
       cancelAnimationFrame(raf);
+      announceLoaderExit();
       setDone(true);
     };
 
@@ -272,6 +277,8 @@ export function Loader() {
       const flight = clamp((e - FLIGHT_START) / FLIGHT);
       const fade = clamp((e - FADE_START) / FADE);
       if (e >= FADE_START + FADE) return finish();
+      // the page's entrance animation starts as the loader begins to fade, not after it has gone
+      if (e >= FADE_START) announceLoaderExit();
 
       host.style.opacity = String(1 - fade * fade);
       const pct = Math.floor(shown);

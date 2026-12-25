@@ -3,8 +3,7 @@ import { Stamp } from "./Stamp";
 
 /**
  * Hero artwork shared by every page: the planet with the static badge pinned to its corner.
- * Hidden on phones; `contents` keeps the wrapper out of the grid there while PlanetTrail's
- * fixed scroll-progress bar still renders.
+ * Hidden on phones; `contents` keeps the wrapper out of the grid there.
  */
 export function HeroPlanet() {
   return (
