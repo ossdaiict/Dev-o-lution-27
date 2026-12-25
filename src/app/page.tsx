@@ -1,10 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, CalendarDays, MapPin, Mic } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { TeamSection } from "@/components/theme/TeamSection";
 import { Countdown } from "@/components/Countdown";
 import { EvolveWord } from "@/components/EvolveWord";
-import { SocialLinks } from "@/components/SocialLinks";
 import { PhotoWall } from "@/components/PhotoWall";
 import { AboutSection } from "@/components/theme/AboutSection";
 import { FlightPath } from "@/components/home/FlightPath";
@@ -21,16 +20,13 @@ import { SectionHeading } from "@/components/theme/SectionHeading";
 import { SiteFooter } from "@/components/theme/SiteFooter";
 import { TrackObjects } from "@/components/theme/TrackObjects";
 
-import { BLUE, EVENT, RED, TRACKS, YELLOW } from "@/lib/event";
-
-const REGISTER_URL =
-  "https://unstop.com/p/devolution-devolution-google-developers-group-dau-1872417?lb=4B4kkdta&utm_medium=Share&utm_source=conferences&utm_campaign=Dscdau58565";
+import { BLUE, EVENT, GREEN, RED, REGISTER_URL, TRACKS, YELLOW } from "@/lib/event";
 
 const NAV = [
-  { label: "About", href: "#about", wide: true },
-  { label: "Tracks", href: "#tracks", wide: true },
-  { label: "Timeline", href: "#timeline", wide: true },
-  { label: "Speakers", href: "#speakers", wide: true },
+  { label: "About", href: "#about" },
+  { label: "Tracks", href: "#tracks" },
+  { label: "Timeline", href: "#timeline" },
+  { label: "Speakers", href: "#speakers" },
   { label: "Speaker manual", href: "/speaker-manual" },
 ];
 
@@ -41,6 +37,7 @@ const TIMELINE = [
     when: "25 December 2026",
     text: "Be the first to secure your spot.",
     color: YELLOW,
+    link: { label: "Register now", href: REGISTER_URL },
   },
   {
     title: "Speaker reveal",
@@ -56,7 +53,7 @@ const TIMELINE = [
   },
 ];
 
-const WRAP = "mx-auto w-full max-w-5xl scroll-mt-28 px-5 py-14 sm:py-20";
+const WRAP = "mx-auto w-full max-w-5xl scroll-mt-28 px-5 py-16 sm:py-24";
 
 // Solid buttons lift on hover and press into their shadow on click
 const BUTTON =
@@ -76,72 +73,81 @@ export default function Home() {
         {/* ================= HERO SECTION ================= */}
         <section
           data-hero-stage
-          className="mx-auto grid w-full max-w-5xl items-center gap-10 px-5 py-8 sm:gap-12 lg:min-h-[calc(100dvh-6rem)] lg:grid-cols-[3fr_2fr]"
+          className="mx-auto flex w-full max-w-5xl flex-col justify-center px-5 pb-10 pt-8 lg:min-h-[calc(100dvh-5.5rem)] lg:pb-6 lg:pt-4"
         >
-          <div className="flex min-w-0 flex-col items-center gap-5 text-center sm:items-start sm:text-left">
-            <p
-              data-hero="sticker"
-              className="inline-block -rotate-3 border-3 border-black bg-[#ea4335] px-4 py-2 font-bold text-black shadow-[5px_5px_0_#f6f3ea]"
-            >
-              GDG DAU presents
-            </p>
+          <p
+            data-hero="sticker"
+            className="self-center -rotate-3 border-3 border-black bg-[#ea4335] px-4 py-1.5 text-lg font-bold text-black shadow-[5px_5px_0_#f6f3ea] sm:self-start"
+          >
+            GDG DAU presents
+          </p>
 
-            <h1 className="w-full">
+          <div className="mt-5 grid items-center gap-x-10 gap-y-7 lg:grid-cols-[1fr_20rem]">
+            <h1 className="contents">
               <Image
                 data-hero="logo"
                 src="/dev_logo_cropped.png"
                 alt="Dev-o-lution"
                 width={1875}
                 height={320}
+                sizes="(min-width: 1024px) 984px, 95vw"
                 preload
-                className="mx-auto h-auto w-full max-w-xl invert sm:mx-0"
+                className="h-auto w-full invert lg:col-span-2"
               />
+              <span className="sr-only">2027</span>
+            </h1>
 
-              <span className="mt-3 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 sm:justify-start">
-                <span data-hero="year" className="extrude text-6xl font-bold text-[#fbbc05] sm:text-7xl">
+            <div className="flex min-w-0 flex-col items-center gap-5 text-center sm:items-start sm:text-left">
+              <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-5 sm:justify-start">
+                <span
+                  aria-hidden
+                  data-hero="year"
+                  className="extrude font-display text-7xl leading-none text-[#fbbc05] sm:text-8xl"
+                >
                   2027
                 </span>
 
-                <span className="tape relative rotate-2 whitespace-nowrap bg-[#f6f3ea] px-4 py-2 text-xl font-bold sm:px-5 sm:text-2xl uppercase text-black shadow-[6px_6px_0_#34a853]">
-                  <BouncyText text="17th January 2027" />
-                </span>
-              </span>
-            </h1>
+                {/* When and where: the first thing anyone needs from an event page */}
+                <div
+                  data-hero="tape"
+                  className="tape relative rotate-2 bg-[#f6f3ea] px-5 pb-2.5 pt-3.5 text-left text-black shadow-[6px_6px_0_#34a853]"
+                >
+                  <time dateTime={EVENT.dateTime} className="block font-display text-2xl leading-tight sm:text-3xl">
+                    <BouncyText text={EVENT.date} />
+                  </time>
+                  <span className="flex items-center gap-1.5 text-base font-bold">
+                    <MapPin aria-hidden className="size-4" />
+                    {EVENT.city}
+                  </span>
+                </div>
+              </div>
 
-            {/* When and where: the first thing anyone needs from an event page */}
-            <ul
-              data-hero="rise"
-              className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-lg font-bold sm:justify-start sm:text-xl"
-            >
-              <li className="flex items-center gap-2">
-                <CalendarDays aria-hidden className="size-5 text-[#fbbc05]" />
-                <time dateTime={EVENT.dateTime}>{EVENT.date}</time>
-              </li>
-              <li className="flex items-center gap-2">
-                <MapPin aria-hidden className="size-5 text-[#fbbc05]" />
-                {EVENT.city}
-              </li>
-            </ul>
+              <EvolveWord />
 
-            <Countdown />
+              <div data-hero="rise" className="flex flex-wrap items-center justify-center gap-4 sm:justify-start">
+                <a
+                  href={REGISTER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-magnetic
+                  className={`${BUTTON} bg-[#fbbc05] text-xl`}
+                >
+                  Register now
+                </a>
+                <Link
+                  href="/speaker-manual"
+                  data-magnetic
+                  className="inline-flex items-center border-3 border-[#f6f3ea] px-5 py-3 text-lg font-bold transition-colors duration-150 hover:bg-[#f6f3ea] hover:text-black"
+                >
+                  Become a speaker
+                </Link>
+              </div>
 
-            <EvolveWord />
-
-            <a
-              href={REGISTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border-3 border-black bg-[#fbbc05] px-5 py-3 text-base font-bold text-black shadow-[5px_5px_0_#f6f3ea] transition hover:translate-x-1 hover:translate-y-1 hover:shadow-none min-[360px]:px-6 min-[360px]:text-lg"
-            >
-              Register now
-            </a>
-
-            <div data-hero="rise">
-              <SocialLinks />
+              <Countdown />
             </div>
-          </div>
 
-          <HeroPlanet />
+            <HeroPlanet />
+          </div>
         </section>
 
         {/* ================= MARQUEE ================= */}
@@ -158,14 +164,14 @@ export default function Home() {
 
         {/* ================= TIMELINE ================= */}
         <section id="timeline" className={WRAP}>
-          <SectionHeading eyebrow="Our journey begins" title="The" accent="flow." color={RED} className="mb-8 sm:mb-14">
-            From the first registration to the big day. Follow our journey to Dev-o-lution 2027.
+          <SectionHeading title="Three stops to launch day" color={RED} className="mb-8 sm:mb-14">
+            Registration is open. Here is what happens between now and the big day.
           </SectionHeading>
 
           {/* Rocket timeline: FlightPath animates the markers and cards tagged below */}
           <FlightPath>
             <ol className="relative space-y-10 py-10 sm:space-y-16 sm:py-14 md:space-y-20">
-              {TIMELINE.map(({ title, when, text, color }, index) => {
+              {TIMELINE.map(({ title, when, text, color, link }, index) => {
                 const left = index % 2 === 0; // which side of the line the card sits on, from md up
 
                 return (
@@ -199,26 +205,22 @@ export default function Home() {
                       }`}
                       style={{ boxShadow: `7px 7px 0 ${color}` }}
                     >
-                      <p className="text-xs font-bold uppercase tracking-[0.22em]" style={{ color }}>
-                        Milestone 0{index + 1}
-                      </p>
-
-                      <p
-                        className="mt-2 text-3xl font-bold uppercase leading-[0.95] tracking-tight sm:text-4xl lg:text-5xl"
-                        style={{ color }}
-                      >
-                        {when}
-                      </p>
-
-                      <div
-                        aria-hidden
-                        className={`my-5 h-1 w-14 ${left ? "md:ml-auto" : ""}`}
-                        style={{ backgroundColor: color }}
-                      />
-
-                      <h3 className="text-xl font-bold uppercase tracking-tight sm:text-2xl">{title}</h3>
-
-                      <p className="mt-3 text-base leading-relaxed text-[#f6f3ea]/75">{text}</p>
+                      <h3 className="font-display text-3xl leading-none sm:text-4xl" style={{ color }}>
+                        {title}
+                      </h3>
+                      <p className="mt-3 text-xl font-bold">{when}</p>
+                      <p className="mt-1 text-lg leading-relaxed text-[#f6f3ea]/80">{text}</p>
+                      {link && (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-4 inline-block border-b-3 pb-0.5 text-lg font-bold hover:bg-[#fbbc05] hover:text-black"
+                          style={{ borderColor: color }}
+                        >
+                          {link.label}
+                        </a>
+                      )}
                     </article>
                   </li>
                 );
@@ -229,7 +231,7 @@ export default function Home() {
 
         {/* ================= SPEAKERS ================= */}
         <section id="speakers" className={WRAP}>
-          <SectionHeading eyebrow="On stage" title="The" accent="lineup." />
+          <SectionHeading title="The lineup" color={GREEN} />
 
           <div
             data-reveal="pop"
@@ -237,7 +239,7 @@ export default function Home() {
           >
             <FloatingMark />
 
-            <h3 className="text-2xl font-bold sm:text-3xl">Our 2027 speakers are still in orbit</h3>
+            <h3 className="font-display text-3xl">Our 2027 speakers are still in orbit</h3>
 
             <p className="max-w-md text-base text-[#f6f3ea]/80 sm:text-lg">
               The lineup will appear here once it is announced.

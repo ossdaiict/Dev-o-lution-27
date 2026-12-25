@@ -7,11 +7,13 @@ const FROM: Record<string, gsap.TweenVars> = {
   left: { x: -64 },
   right: { x: 64 },
   pop: { scale: 0.86 },
+  // swings from the tape along its top edge until it hangs straight
+  hang: { rotation: -9, transformOrigin: "50% 0%" },
 };
 
 /**
  * Entrances played as things scroll into view, opted into with data attributes:
- * - `data-reveal` ("up" | "left" | "right" | "pop"): the element itself comes in; neighbours
+ * - `data-reveal` ("up" | "left" | "right" | "pop" | "hang"): the element itself comes in; neighbours
  *   that arrive together are staggered;
  * - `data-stagger`: the element's children pop in one after another;
  * - `data-highlight`: a `.highlight` background is swept across the words like a marker pen.
@@ -31,18 +33,22 @@ export function ScrollReveals() {
       ScrollTrigger.batch(items, {
         start: "top 88%",
         once: true,
-        onEnter: (batch) =>
-          gsap.to(batch, {
+        onEnter: (batch) => {
+          const swinging = (el: Element) => (el as HTMLElement).dataset.reveal === "hang";
+          const landing = {
             autoAlpha: 1,
             x: 0,
             y: 0,
             scale: 1,
-            duration: 0.7,
-            ease: "power3.out",
-            stagger: 0.09,
+            rotation: 0,
             overwrite: true,
-            clearProps: "transform,opacity,visibility",
-          }),
+            clearProps: "transform,transformOrigin,opacity,visibility",
+          };
+          const hung = batch.filter(swinging);
+          const rest = batch.filter((el) => !swinging(el));
+          if (hung.length) gsap.to(hung, { ...landing, duration: 1.6, ease: "elastic.out(1, 0.35)" });
+          if (rest.length) gsap.to(rest, { ...landing, duration: 0.7, ease: "power3.out", stagger: 0.09 });
+        },
       });
 
       for (const group of gsap.utils.toArray<HTMLElement>("[data-stagger]")) {

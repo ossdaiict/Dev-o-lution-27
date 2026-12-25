@@ -73,6 +73,10 @@ export const EVENT = {
   city: "Gandhinagar",
 };
 
+/** Ticketing page on Unstop. */
+export const REGISTER_URL =
+  "https://unstop.com/p/devolution-devolution-google-developers-group-dau-1872417?lb=4B4kkdta&utm_medium=Share&utm_source=conferences&utm_campaign=Dscdau58565";
+
 /** Public contact details, shown in the site footer. */
 export const CONTACT = {
   email: "devolution.gdg.daiict@gmail.com",

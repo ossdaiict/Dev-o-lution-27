@@ -23,7 +23,7 @@ export function FloatingMark() {
   }, []);
 
   return (
-    <p ref={mark} aria-hidden className="extrude text-7xl font-bold text-[#fbbc05] sm:text-8xl">
+    <p ref={mark} aria-hidden className="extrude font-display text-7xl text-[#fbbc05] sm:text-8xl">
       ?
     </p>
   );

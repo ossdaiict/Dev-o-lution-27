@@ -7,7 +7,7 @@ import { Stamp } from "./Stamp";
  */
 export function HeroPlanet() {
   return (
-    <div className="relative mx-auto w-48 max-sm:contents sm:w-64 lg:w-full lg:max-w-sm">
+    <div className="relative mx-auto w-48 max-sm:contents sm:w-64 lg:w-full">
       <PlanetTrail />
       <Stamp />
     </div>

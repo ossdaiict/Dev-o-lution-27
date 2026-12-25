@@ -7,12 +7,42 @@ import { gsap, MOTION_OK, prefersReducedMotion, ScrollTrigger, useGSAP } from "@
 import { SectionHeading } from "./theme/SectionHeading";
 
 const PHOTOS = [
-  { src: "/photowall/pic1.jpg", title: "Tech talks", subtitle: "Ideas and insights from industry experts", color: RED },
-  { src: "/photowall/pic2.jpg", title: "Workshops", subtitle: "Learn, experiment and build something new", color: YELLOW },
-  { src: "/photowall/pic3.jpg", title: "Future tech", subtitle: "Explore technologies shaping tomorrow", color: BLUE },
-  { src: "/photowall/pic4.jpg", title: "Innovation", subtitle: "Turn bold ideas into possibilities", color: GREEN },
-  { src: "/photowall/pic5.jpg", title: "Community", subtitle: "Connect, collaborate and grow together", color: RED },
-  { src: "/photowall/pic6.jpg", title: "Open source", subtitle: "Create, contribute and make an impact", color: YELLOW },
+  {
+    src: "/photowall/pic1.jpg",
+    title: "On stage",
+    alt: "A speaker addressing a lecture hall from the stage",
+    color: RED,
+  },
+  {
+    src: "/photowall/pic2.jpg",
+    title: "In the front row",
+    alt: "Attendees listening from rows of desks",
+    color: YELLOW,
+  },
+  {
+    src: "/photowall/pic3.jpg",
+    title: "Hands up",
+    alt: "A speaker raising one hand in front of the audience",
+    color: BLUE,
+  },
+  {
+    src: "/photowall/pic4.jpg",
+    title: "Mastering CP and ICPC",
+    alt: "A talk on competitive programming, with slides on the big screen",
+    color: GREEN,
+  },
+  {
+    src: "/photowall/pic5.jpg",
+    title: "Between sessions",
+    alt: "A group talking under the trees on campus",
+    color: RED,
+  },
+  {
+    src: "/photowall/pic6.jpg",
+    title: "The whole crew",
+    alt: "Speakers and organisers posing together",
+    color: YELLOW,
+  },
 ];
 
 /** Degrees per second the ring turns when left alone: one lap every 28 seconds. */
@@ -121,7 +151,7 @@ export function PhotoWall() {
   );
 
   return (
-    <section id="photowall" className="relative isolate overflow-hidden px-5 py-14 sm:py-20">
+    <section id="photowall" className="relative isolate overflow-hidden px-5 py-16 sm:py-24">
       {/* Ambient lighting: fades to nothing before the section's edges, so it never ends in a hard line */}
       <div
         aria-hidden
@@ -129,30 +159,27 @@ export function PhotoWall() {
       />
 
       <SectionHeading
-        eyebrow="Where ideas meet innovation"
-        title="More than a"
-        accent="tech event."
+        title="What a day here looks like"
         color={GREEN}
         align="center"
-        className="relative z-10 mx-auto max-w-3xl"
+        className="relative z-10 mx-auto max-w-4xl"
       >
-        A collision of ideas, code and future tech. Discover new possibilities through inspiring
-        talks, hands-on workshops and a community of creators.
+        Talks in the lecture hall, conversations under the trees. Drag to spin through it.
       </SectionHeading>
 
       {/* 3D rotating photo wall */}
       <div
         ref={stage}
-        className="relative mx-auto mt-4 flex h-[240px] w-full max-w-6xl touch-pan-y select-none items-center justify-center sm:mt-8 sm:h-[330px] lg:h-[360px]"
+        className="relative mx-auto mt-4 flex h-[250px] w-full max-w-6xl cursor-grab touch-pan-y active:cursor-grabbing select-none items-center justify-center sm:mt-8 sm:h-[340px] lg:h-[440px]"
         style={{ perspective: "1400px" }}
       >
         <div ref={ring} className="relative h-full w-full" style={{ transformStyle: "preserve-3d" }}>
-          {PHOTOS.map(({ src, title, subtitle, color }, index) => (
+          {PHOTOS.map(({ src, title, alt, color }, index) => (
             <article
               key={src}
-              className="group absolute left-1/2 top-1/2 w-[210px] sm:w-[280px] md:w-[310px]"
+              className="group absolute left-1/2 top-1/2 w-[230px] sm:w-[300px] lg:w-[400px]"
               style={{
-                transform: `translate(-50%, -50%) rotateY(${index * 60}deg) translateZ(clamp(180px, 28vw, 340px))`,
+                transform: `translate(-50%, -50%) rotateY(${index * 60}deg) translateZ(clamp(205px, 37vw, 430px))`,
                 transformStyle: "preserve-3d",
                 backfaceVisibility: "hidden",
               }}
@@ -164,29 +191,22 @@ export function PhotoWall() {
               >
                 <Image
                   src={src}
-                  alt=""
+                  alt={alt}
                   fill
-                  sizes="(min-width: 768px) 310px, (min-width: 640px) 280px, 210px"
+                  sizes="(min-width: 1024px) 480px, (min-width: 640px) 360px, 280px"
                   draggable={false}
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
                 />
 
-                {/* Dark overlay so the caption stays readable on any photo */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-
-                <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
-                  <h3 className="text-lg font-bold uppercase tracking-wide sm:text-2xl">{title}</h3>
-                  <p className="mt-1 text-xs text-white/80 sm:text-sm">{subtitle}</p>
-                </div>
+                {/* caption on its own strip, so it reads on any photo */}
+                <h3 className="absolute bottom-0 left-0 bg-[#f6f3ea] px-3 py-1.5 font-display text-lg leading-tight text-black sm:text-2xl">
+                  {title}
+                </h3>
               </div>
             </article>
           ))}
         </div>
       </div>
-
-      <p className="mt-6 text-center text-xs font-bold uppercase tracking-[0.2em] text-[#f6f3ea]/50">
-        Drag to spin
-      </p>
     </section>
   );
 }
