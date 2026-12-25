@@ -1,15 +1,16 @@
-/** Static round "Devolution '27" badge. Place inside a `relative` box; it sits on its top-left corner. */
+/** Round "Devolution '27" badge whose lettering turns slowly. Place inside a `relative` box; it sits on its top-left corner. */
 export function Stamp() {
   return (
     <svg
       viewBox="0 0 160 160"
       aria-hidden
+      data-hero="stamp"
       className="pointer-events-none absolute -left-3 -top-5 size-24 max-sm:hidden sm:-left-2 sm:-top-6 sm:size-28 lg:size-32"
     >
       <circle cx="80" cy="80" r="78" fill="#ea4335" stroke="#000" strokeWidth="3" />
       <circle cx="80" cy="80" r="44" fill="#0c0d12" stroke="#000" strokeWidth="3" />
       <path id="stamp-ring" d="M80 80m-57 0a57 57 0 1 1 114 0a57 57 0 1 1-114 0" fill="none" transform="rotate(20 80 80)" />
-      <text fill="#000" fontSize="15" fontWeight="700">
+      <text fill="#000" fontSize="15" fontWeight="700" className="stamp-spin">
         <textPath href="#stamp-ring" textLength="350">
           Devolution ✦ Gandhinagar ✦
         </textPath>

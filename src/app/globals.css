@@ -7,7 +7,8 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-grotesk);
+  --font-sans: var(--font-hanken);
+  --font-display: var(--font-lilita);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -136,10 +137,16 @@
 }
 .letter:hover { translate: 0 -0.2em; rotate: -9deg; color: #fbbc05; }
 
-/* blocky 3D lettering, like the logo */
+/* blocky 3D lettering, like the logo. `--side` is the colour of the sides, `--depth` how far they stand out (0 to 1) */
 .extrude {
-  text-shadow: 1px 1px #ea4335, 2px 2px #ea4335, 3px 3px #ea4335, 4px 4px #ea4335,
-    5px 5px #ea4335, 6px 6px #ea4335, 7px 7px #ea4335;
+  --d: calc(var(--depth, 1) * 0.0165em);
+  text-shadow:
+    calc(var(--d) * 1) calc(var(--d) * 1) var(--side, #ea4335),
+    calc(var(--d) * 2) calc(var(--d) * 2) var(--side, #ea4335),
+    calc(var(--d) * 3) calc(var(--d) * 3) var(--side, #ea4335),
+    calc(var(--d) * 4) calc(var(--d) * 4) var(--side, #ea4335),
+    calc(var(--d) * 5) calc(var(--d) * 5) var(--side, #ea4335),
+    calc(var(--d) * 6) calc(var(--d) * 6) var(--side, #ea4335);
 }
 
 /* strip of tape holding a paper card */
@@ -154,19 +161,24 @@
   background: rgba(251, 188, 5, 0.85);
 }
 
+/* marker-pen highlight: a background that can be swept across the words (see ScrollReveals) */
+.highlight {
+  background: linear-gradient(#fbbc05, #fbbc05) no-repeat 0 0 / 100% 100%;
+  color: inherit;
+}
+
 .stripes {
   background-image: repeating-linear-gradient(-45deg, currentColor 0 5px, transparent 5px 11px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .marquee { animation: marquee 40s linear infinite; }
   .orbit { animation: orbit 9s linear infinite; }
   .letter { animation: drop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) backwards; }
+  /* the hero intro (HeroIntro) holds the letters back until their card is on screen */
+  html[data-intro="pending"] .letter { animation-play-state: paused; }
   .blink { animation: blink 4s infinite; transform-box: fill-box; transform-origin: center; }
-}
-@keyframes marquee {
-  to { transform: translateX(-50%); }
+  .stamp-spin { animation: orbit 40s linear infinite; transform-origin: 80px 80px; }
 }
 @keyframes drop {
   from { transform: translateY(-1.2em) rotate(25deg); opacity: 0; }
@@ -179,112 +191,16 @@
   to { transform: rotate(360deg); }
 }
 
-
-/* ---------- DEV-O-LUTION 2027 ANIMATIONS ---------- */
-
-/* Animated navbar entrance */
-@keyframes navbarReveal {
-  from {
-    opacity: 0;
-    transform: translateY(-25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* one focus ring for every control: thick, yellow and clear of the element's own border */
+:focus-visible {
+  outline: 3px solid #fbbc05;
+  outline-offset: 3px;
 }
 
-.navbar-reveal {
-  animation: navbarReveal 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+/* rocket pointer, its nose the hotspot; the flame lights up over anything clickable */
+html {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg transform='rotate(-45 16 16)' stroke='%230c0d12' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M12 23h8l-4 9z' fill='%23565b70'/%3E%3Cpath d='M11 13l-5 9 5-1zM21 13l5 9-5-1z' fill='%23ea4335'/%3E%3Cpath d='M16-3c5 5 7 14 4 26h-8c-3-12-1-21 4-26z' fill='%23f6f3ea'/%3E%3Ccircle cx='16' cy='10' r='2.5' fill='%234285f4'/%3E%3C/g%3E%3C/svg%3E") 3 3, auto;
 }
-
-/* Animated navigation underline */
-.nav-link {
-  position: relative;
-  transition: color 0.3s ease;
-}
-
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -7px;
-  width: 0;
-  height: 2px;
-  background: linear-gradient(90deg, #f5c842, #ffffff);
-  box-shadow: 0 0 10px rgba(245, 200, 66, 0.7);
-  transition: width 0.4s ease;
-}
-
-.nav-link:hover::after {
-  width: 100%;
-}
-
-/* Planet orbital animation */
-@keyframes planetOrbit {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.planet-orbit {
-  transform-origin: center;
-  animation: planetOrbit 18s linear infinite;
-}
-
-/* Glowing button effect */
-.glow-button {
-  position: relative;
-  overflow: hidden;
-  transition: all 0.4s ease;
-}
-
-.glow-button:hover {
-  transform: translateY(-3px);
-  box-shadow:
-    0 0 15px rgba(255, 255, 255, 0.2),
-    0 0 35px rgba(40, 110, 255, 0.3);
-}
-
-/* Hero content reveal */
-@keyframes heroReveal {
-  from {
-    opacity: 0;
-    transform: translateY(35px);
-    filter: blur(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
-  }
-}
-
-.hero-reveal {
-  animation: heroReveal 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.hero-delay-1 { animation-delay: 0.2s; }
-.hero-delay-2 { animation-delay: 0.4s; }
-.hero-delay-3 { animation-delay: 0.6s; }
-.hero-delay-4 { animation-delay: 0.8s; }
-
-/* Accessibility */
-@media (prefers-reduced-motion: reduce) {
-  .navbar-reveal,
-  .planet-orbit,
-  .hero-reveal {
-    animation: none !important;
-  }
-
-  .nav-link::after {
-    transition: none;
-  }
-
-  .glow-button {
-    transition: none;
-  }
+a, button {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cg transform='rotate(-45 16 16)' stroke='%230c0d12' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M12 23h8l-4 9z' fill='%23fbbc05'/%3E%3Cpath d='M11 13l-5 9 5-1zM21 13l5 9-5-1z' fill='%23ea4335'/%3E%3Cpath d='M16-3c5 5 7 14 4 26h-8c-3-12-1-21 4-26z' fill='%23f6f3ea'/%3E%3Ccircle cx='16' cy='10' r='2.5' fill='%234285f4'/%3E%3C/g%3E%3C/svg%3E") 3 3, pointer;
 }

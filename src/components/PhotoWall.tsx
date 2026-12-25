@@ -1,193 +1,212 @@
-
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import { useRef } from "react";
+import Image from "next/image";
+import { BLUE, GREEN, RED, YELLOW } from "@/lib/event";
+import { gsap, MOTION_OK, prefersReducedMotion, ScrollTrigger, useGSAP } from "@/lib/motion";
+import { SectionHeading } from "./theme/SectionHeading";
 
-const photos = [
+const PHOTOS = [
   {
-    id: 1,
     src: "/photowall/pic1.jpg",
-    title: "TECH TALKS",
-    subtitle: "Ideas and insights from industry experts",
-    color: "#ea4335",
+    title: "On stage",
+    alt: "A speaker addressing a lecture hall from the stage",
+    color: RED,
   },
   {
-    id: 2,
     src: "/photowall/pic2.jpg",
-    title: "WORKSHOPS",
-    subtitle: "Learn, experiment and build something new",
-    color: "#fbbc05",
+    title: "In the front row",
+    alt: "Attendees listening from rows of desks",
+    color: YELLOW,
   },
   {
-    id: 3,
     src: "/photowall/pic3.jpg",
-    title: "FUTURE TECH",
-    subtitle: "Explore technologies shaping tomorrow",
-    color: "#4285f4",
+    title: "Hands up",
+    alt: "A speaker raising one hand in front of the audience",
+    color: BLUE,
   },
   {
-    id: 4,
     src: "/photowall/pic4.jpg",
-    title: "INNOVATION",
-    subtitle: "Turn bold ideas into possibilities",
-    color: "#34a853",
+    title: "Mastering CP and ICPC",
+    alt: "A talk on competitive programming, with slides on the big screen",
+    color: GREEN,
   },
   {
-    id: 5,
     src: "/photowall/pic5.jpg",
-    title: "COMMUNITY",
-    subtitle: "Connect, collaborate and grow together",
-    color: "#ea4335",
+    title: "Between sessions",
+    alt: "A group talking under the trees on campus",
+    color: RED,
   },
   {
-    id: 6,
     src: "/photowall/pic6.jpg",
-    title: "OPEN SOURCE",
-    subtitle: "Create, contribute and make an impact",
-    color: "#fbbc05",
+    title: "The whole crew",
+    alt: "Speakers and organisers posing together",
+    color: YELLOW,
   },
 ];
 
+/** Degrees per second the ring turns when left alone: one lap every 28 seconds. */
+const CRUISE = 360 / 28;
+/** Degrees the ring turns per pixel dragged. */
+const GRIP = 0.35;
+
+/** A ring of photos that turns on its own, slows under the pointer and can be thrown by dragging. */
 export function PhotoWall() {
-  const ringRef = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const ring = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const ring = ringRef.current;
-    if (!ring) return;
+  useGSAP(
+    () => {
+      const area = stage.current!;
+      const turn = gsap.quickSetter(ring.current, "rotationY", "deg");
+      const cruise = prefersReducedMotion() ? 0 : CRUISE;
+      const state = { angle: 0, speed: 0, onScreen: false, dragging: false, hovered: false };
 
-    const cards = ring.querySelectorAll(".orbit-card");
+      const easeSpeedTo = (speed: number, duration: number) =>
+        gsap.to(state, { speed, duration, ease: "power2.out", overwrite: true });
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+      const tick = (_time: number, deltaMs: number) => {
+        if (!state.onScreen || state.dragging || state.speed === 0) return;
+        state.angle += (state.speed * deltaMs) / 1000;
+        turn(state.angle);
+      };
+      gsap.ticker.add(tick);
+      easeSpeedTo(cruise, 1.5);
 
-    gsap.set(cards, {
-      opacity: 0,
-      scale: 0.8,
-    });
-
-    const entrance = gsap.to(cards, {
-      opacity: 1,
-      scale: 1,
-      duration: 1,
-      stagger: 0.12,
-      ease: "power3.out",
-      delay: 0.2,
-    });
-
-    let rotation: gsap.core.Tween | null = null;
-
-    if (!reducedMotion) {
-      rotation = gsap.to(ring, {
-        rotateY: 360,
-        duration: 28, // seconds per full turn
-        repeat: -1,
-        ease: "none",
+      // no point spinning a ring nobody can see
+      ScrollTrigger.create({
+        trigger: area,
+        start: "top bottom",
+        end: "bottom top",
+        onToggle: (self) => (state.onScreen = self.isActive),
       });
-    }
 
-    return () => {
-      entrance.kill();
-      rotation?.kill();
-    };
-  }, []);
+      // drag to spin; letting go throws it, then it settles back to its cruise
+      let lastX = 0;
+      let lastTime = 0;
+      let flick = 0;
+      const grab = (e: PointerEvent) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        state.dragging = true;
+        lastX = e.clientX;
+        lastTime = e.timeStamp;
+        flick = 0;
+        gsap.killTweensOf(state);
+        area.setPointerCapture(e.pointerId);
+      };
+      const pull = (e: PointerEvent) => {
+        if (!state.dragging) return;
+        const moved = (e.clientX - lastX) * GRIP;
+        flick = (moved / Math.max(1, e.timeStamp - lastTime)) * 1000;
+        lastX = e.clientX;
+        lastTime = e.timeStamp;
+        state.angle += moved;
+        turn(state.angle);
+      };
+      const release = () => {
+        if (!state.dragging) return;
+        state.dragging = false;
+        state.speed = gsap.utils.clamp(-420, 420, flick);
+        easeSpeedTo(state.hovered ? 0 : cruise, 1.8);
+      };
+      const hover = (e: PointerEvent) => {
+        if (e.pointerType !== "mouse") return;
+        state.hovered = e.type === "pointerenter";
+        if (!state.dragging) easeSpeedTo(state.hovered ? 0 : cruise, state.hovered ? 0.5 : 1.2);
+      };
+
+      area.addEventListener("pointerdown", grab);
+      area.addEventListener("pointermove", pull);
+      area.addEventListener("pointerup", release);
+      area.addEventListener("pointercancel", release);
+      area.addEventListener("pointerenter", hover);
+      area.addEventListener("pointerleave", hover);
+
+      const mm = gsap.matchMedia();
+      mm.add(MOTION_OK, () => {
+        gsap.from("[data-photo]", {
+          autoAlpha: 0,
+          scale: 0.7,
+          y: 50,
+          duration: 0.9,
+          stagger: 0.1,
+          ease: "back.out(1.5)",
+          clearProps: "transform,opacity,visibility",
+          scrollTrigger: { trigger: area, start: "top 80%", once: true },
+        });
+      });
+
+      return () => {
+        gsap.ticker.remove(tick);
+        gsap.killTweensOf(state);
+        area.removeEventListener("pointerdown", grab);
+        area.removeEventListener("pointermove", pull);
+        area.removeEventListener("pointerup", release);
+        area.removeEventListener("pointercancel", release);
+        area.removeEventListener("pointerenter", hover);
+        area.removeEventListener("pointerleave", hover);
+      };
+    },
+    { scope: stage },
+  );
 
   return (
-    <section
-      id="photowall"
-      className="relative isolate overflow-hidden px-5 py-12 text-[#f6f3ea] sm:py-32"
-    >
+    <section id="photowall" className="relative isolate overflow-hidden px-5 py-16 sm:py-24">
       {/* Ambient lighting: fades to nothing before the section's edges, so it never ends in a hard line */}
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_closest-side_at_50%_55%,rgba(59,130,246,0.16),rgba(59,130,246,0.06)_55%,transparent)]"
       />
 
-      {/* Heading */}
-      <div className="relative z-10 mx-auto mb-3 max-w-3xl text-center sm:mb-6">
-        <p className="mb-4 text-xs font-bold uppercase tracking-[0.4em] text-[#34a853] sm:text-sm">
-          Where ideas meet innovation
-        </p>
-
-        <h2 className="text-3xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
-          MORE THAN A{" "}
-          <span className="text-[#fbbc05]">TECH EVENT</span>
-        </h2>
-
-        <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-[#f6f3ea]/60 sm:text-base">
-          A collision of ideas, code and future tech. Discover new
-          possibilities through inspiring talks, hands-on workshops
-          and a community of creators.
-        </p>
-      </div>
+      <SectionHeading
+        title="What a day here looks like"
+        color={GREEN}
+        align="center"
+        className="relative z-10 mx-auto max-w-4xl"
+      >
+        Talks in the lecture hall, conversations under the trees. Drag to spin through it.
+      </SectionHeading>
 
       {/* 3D rotating photo wall */}
       <div
-        className="relative mx-auto flex h-[220px] w-full max-w-6xl items-center justify-center sm:h-[320px] lg:h-[350px]"
+        ref={stage}
+        className="relative mx-auto mt-4 flex h-[250px] w-full max-w-6xl cursor-grab touch-pan-y active:cursor-grabbing select-none items-center justify-center sm:mt-8 sm:h-[340px] lg:h-[440px]"
         style={{ perspective: "1400px" }}
       >
-        <div
-          ref={ringRef}
-          className="relative h-full w-full"
-          style={{ transformStyle: "preserve-3d" }}
-        >
-          {photos.map((photo, index) => {
-            const angle = index * 60;
-
-            return (
-              <article
-                key={photo.id}
-                className="orbit-card group absolute left-1/2 top-1/2 w-[210px] sm:w-[280px] md:w-[310px]"
-                style={{
-                  transform: `translate(-50%, -50%) rotateY(${angle}deg) translateZ(clamp(180px, 28vw, 340px))`,
-                  transformStyle: "preserve-3d",
-                  backfaceVisibility: "hidden",
-                }}
+        <div ref={ring} className="relative h-full w-full" style={{ transformStyle: "preserve-3d" }}>
+          {PHOTOS.map(({ src, title, alt, color }, index) => (
+            <article
+              key={src}
+              className="group absolute left-1/2 top-1/2 w-[230px] sm:w-[300px] lg:w-[400px]"
+              style={{
+                transform: `translate(-50%, -50%) rotateY(${index * 60}deg) translateZ(clamp(205px, 37vw, 430px))`,
+                transformStyle: "preserve-3d",
+                backfaceVisibility: "hidden",
+              }}
+            >
+              <div
+                data-photo
+                className="relative aspect-[4/3] overflow-hidden backface-hidden border-3 border-[#f6f3ea] bg-[#15171f] transition-[translate,box-shadow] duration-300 group-hover:-translate-y-2"
+                style={{ boxShadow: `8px 8px 0 ${color}` }}
               >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-sm border-3 border-[#f6f3ea] bg-[#15171f] shadow-[8px_8px_0_#ea4335] transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-[12px_12px_0_#34a853]">
-                  {/* Photo */}
-                  <div
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110"
-                    style={{
-                      backgroundImage: `url("${photo.src}")`,
-                    }}
-                  />
+                <Image
+                  src={src}
+                  alt={alt}
+                  fill
+                  sizes="(min-width: 1024px) 480px, (min-width: 640px) 360px, 280px"
+                  draggable={false}
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                />
 
-                  {/* Dark overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
-
-                  {/* Card number */}
-                  <span className="absolute right-3 top-3 border-2 border-black px-3 py-1 text-[9px] font-bold tracking-widest text-black"
-                    style={{ backgroundColor: photo.color }}
-                  >
-                    0{photo.id}
-                  </span>
-
-                  {/* Card content */}
-                  <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
-                    <p className="mb-2 text-[9px] font-bold tracking-[0.2em] text-[#fbbc05]">
-                      DEV-O-LUTION 2027
-                    </p>
-
-                    <h3 className="text-lg font-extrabold tracking-wide sm:text-2xl">
-                      {photo.title}
-                    </h3>
-
-                    <p className="mt-1 text-xs text-white/75">
-                      {photo.subtitle}
-                    </p>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
+                {/* caption on its own strip, so it reads on any photo */}
+                <h3 className="absolute bottom-0 left-0 bg-[#f6f3ea] px-3 py-1.5 font-display text-lg leading-tight text-black sm:text-2xl">
+                  {title}
+                </h3>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
-
-      <p className="mt-5 text-center text-xs font-bold tracking-widest text-[#f6f3ea]/40">
-        IDEAS · CODE · INNOVATION · COMMUNITY
-      </p>
     </section>
   );
 }
