@@ -3,6 +3,7 @@ import Link from "next/link";
 import { MapPin } from "lucide-react";
 import { TeamSection } from "@/components/theme/TeamSection";
 import { Countdown } from "@/components/Countdown";
+import { EarlyBird } from "@/components/EarlyBird";
 import { EvolveWord } from "@/components/EvolveWord";
 import { PhotoWall } from "@/components/PhotoWall";
 import { AboutSection } from "@/components/theme/AboutSection";
@@ -125,15 +126,19 @@ export default function Home() {
               <EvolveWord />
 
               <div data-hero="rise" className="flex flex-wrap items-center justify-center gap-4 sm:justify-start">
-                <a
-                  href={REGISTER_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-magnetic
-                  className={`${BUTTON} bg-[#fbbc05] text-xl`}
-                >
-                  Register now
-                </a>
+                {/* equal columns keep Register and the coupon the same size */}
+                <div className="grid auto-cols-fr grid-flow-col gap-4">
+                  <a
+                    href={REGISTER_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-magnetic
+                    className={`${BUTTON} justify-center whitespace-nowrap bg-[#fbbc05] text-xl max-[389px]:px-2 sm:text-3xl`}
+                  >
+                    Register now
+                  </a>
+                  <EarlyBird />
+                </div>
                 <Link
                   href="/speaker-manual"
                   data-magnetic
