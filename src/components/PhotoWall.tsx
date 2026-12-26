@@ -21,7 +21,7 @@ const PHOTOS = [
   },
   {
     src: "/photowall/pic3.jpg",
-    title: "Hands up",
+    title: "Hands on",
     alt: "A speaker raising one hand in front of the audience",
     color: BLUE,
   },
