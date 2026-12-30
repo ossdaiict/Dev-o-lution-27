@@ -8,7 +8,7 @@ import { EvolveWord } from "@/components/EvolveWord";
 import { PhotoWall } from "@/components/PhotoWall";
 import { AboutSection } from "@/components/theme/AboutSection";
 import { FlightPath } from "@/components/home/FlightPath";
-import { FloatingMark } from "@/components/home/FloatingMark";
+import { SpeakersLineup } from "@/components/home/SpeakersLineup";
 import { HeroIntro } from "@/components/motion/HeroIntro";
 import { PointerPlay } from "@/components/motion/PointerPlay";
 import { ScrollReveals } from "@/components/motion/ScrollReveals";
@@ -43,7 +43,7 @@ const TIMELINE = [
   },
   {
     title: "Speaker reveal",
-    when: "Date to be announced",
+    when: "Ongoing",
     text: "Meet the industry experts joining us.",
     color: BLUE,
   },
@@ -244,22 +244,29 @@ export default function Home() {
 
         {/* ================= SPEAKERS ================= */}
         <section id="speakers" className={WRAP}>
-          <SectionHeading title="The lineup" color={GREEN} />
+          <SectionHeading title="The lineup" color={GREEN}>
+            Speaker reveals are ongoing — meet the first voices joining Dev-o-lution 2027.
+          </SectionHeading>
+
+          <SpeakersLineup />
 
           <div
             data-reveal="pop"
-            className="mt-8 flex flex-col items-center gap-4 border-3 border-dashed border-[#f6f3ea]/60 bg-[#15171f] px-5 py-8 text-center sm:mt-12 sm:gap-5 sm:px-6 sm:py-12"
+            className="mt-8 flex flex-col items-center justify-between gap-4 border-2 border-dashed border-[#f6f3ea]/50 bg-[#15171f] px-5 py-6 text-center sm:mt-10 sm:flex-row sm:px-7 sm:text-left"
           >
-            <FloatingMark />
+            <div>
+              <h3 className="font-display text-2xl sm:text-3xl">Want to join the lineup?</h3>
+              <p className="mt-1 text-sm text-[#f6f3ea]/75 sm:text-base">
+                More speaker slots are open — pitch your talk for Dev-o-lution 2027.
+              </p>
+            </div>
 
-            <h3 className="font-display text-3xl">Our 2027 speakers are still in orbit</h3>
-
-            <p className="max-w-md text-base text-[#f6f3ea]/80 sm:text-lg">
-              The lineup will appear here once it is announced.
-            </p>
-
-            <Link href="/speaker-manual" data-magnetic className={`${BUTTON} bg-[#34a853] sm:text-xl`}>
-              Want to speak? Read the speaker manual
+            <Link
+              href="/speaker-manual"
+              data-magnetic
+              className={`${BUTTON} shrink-0 bg-[#34a853] sm:text-lg`}
+            >
+              Read the speaker manual
             </Link>
           </div>
         </section>
