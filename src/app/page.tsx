@@ -21,13 +21,14 @@ import { SectionHeading } from "@/components/theme/SectionHeading";
 import { SiteFooter } from "@/components/theme/SiteFooter";
 import { TrackObjects } from "@/components/theme/TrackObjects";
 
-import { BLUE, CONTACT, EVENT, GREEN, RED, REGISTER_URL, TRACKS, YELLOW } from "@/lib/event";
+import { BLUE, CONTACT, EVENT, GREEN, PARTNERS, RED, REGISTER_URL, TRACKS, YELLOW } from "@/lib/event";
 
 const NAV = [
   { label: "About", href: "#about" },
   { label: "Tracks", href: "#tracks" },
   { label: "Timeline", href: "#timeline" },
   { label: "Speakers", href: "#speakers" },
+  { label: "Partners", href: "#partners" },
   { label: "Speaker manual", href: "/speaker-manual" },
 ];
 
@@ -57,6 +58,9 @@ const TIMELINE = [
 const PARTNER_SUBJECT = encodeURIComponent("Partnering with Dev-o-lution 2027");
 const PARTNER_GMAIL = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT.email)}&su=${PARTNER_SUBJECT}`;
 const PARTNER_MAILTO = `mailto:${CONTACT.email}?subject=${PARTNER_SUBJECT}`;
+
+// Open slots that fill the last row of three, so there is always room for one more
+const OPEN_SLOTS = 3 - (PARTNERS.length % 3);
 
 const WRAP = "mx-auto w-full max-w-5xl scroll-mt-28 px-5 py-16 sm:py-24";
 
@@ -264,17 +268,55 @@ export default function Home() {
         <section id="partners" className={WRAP}>
           <SectionHeading title="Our partners" color={BLUE} />
 
+          <ul className="mt-14 grid gap-x-7 gap-y-12 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
+            {PARTNERS.map(({ name, kind, logo, width, height, color }) => (
+              <li
+                key={name}
+                data-reveal="pop"
+                className="relative flex min-h-48 items-center justify-center border-3 border-[#f6f3ea] bg-[#15171f] px-5 pb-6 pt-9"
+                style={{ boxShadow: `7px 7px 0 ${color}` }}
+              >
+                <p className="absolute -top-5 left-4 -rotate-2 border-3 border-black bg-[#fbbc05] px-3 py-1 font-bold text-black shadow-[4px_4px_0_#f6f3ea]">
+                  {kind}
+                </p>
+                <Image
+                  src={logo}
+                  alt={name}
+                  width={width}
+                  height={height}
+                  sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 85vw"
+                  className="max-h-24 w-full object-contain"
+                />
+              </li>
+            ))}
+
+            {/* narrower screens show one open slot, not a stack of them */}
+            {Array.from({ length: OPEN_SLOTS }, (_, i) => (
+              <li
+                key={i}
+                data-reveal="pop"
+                className={`min-h-48 flex-col items-center justify-center gap-3 border-3 border-dashed border-[#f6f3ea]/60 bg-[#15171f]/60 p-5 ${
+                  i === 0 ? "flex" : "hidden lg:flex"
+                }`}
+              >
+                <span aria-hidden className="extrude font-display text-5xl text-[#fbbc05]">
+                  ?
+                </span>
+                <span className="text-lg font-bold text-[#f6f3ea]/80">To be announced</span>
+              </li>
+            ))}
+          </ul>
+
           <div
             data-reveal="pop"
-            className="mt-8 flex flex-col items-center gap-4 border-3 border-dashed border-[#f6f3ea]/60 bg-[#15171f] px-5 py-8 text-center sm:mt-12 sm:gap-5 sm:px-6 sm:py-12"
+            className="mt-10 flex flex-col items-center gap-5 border-3 border-dashed border-[#f6f3ea]/60 bg-[#15171f] px-5 py-8 text-center md:flex-row md:justify-between md:px-8 md:text-left"
           >
-            <FloatingMark />
-
-            <h3 className="font-display text-3xl">Our 2027 partners are about to dock</h3>
-
-            <p className="max-w-md text-base text-[#f6f3ea]/80 sm:text-lg">
-              Their names will appear here once they are announced.
-            </p>
+            <div>
+              <h3 className="font-display text-2xl sm:text-3xl">More partners are about to dock</h3>
+              <p className="mt-2 text-base text-[#f6f3ea]/80 sm:text-lg">
+                Their names will appear here once they are announced.
+              </p>
+            </div>
 
             {/* Computers often have no mail app for mailto:, so they get Gmail; phones get their mail app */}
             <a
@@ -282,11 +324,11 @@ export default function Home() {
               target="_blank"
               rel="noopener noreferrer"
               data-magnetic
-              className={`${BUTTON} bg-[#4285f4] sm:text-xl pointer-coarse:hidden`}
+              className={`${BUTTON} shrink-0 bg-[#4285f4] sm:text-xl pointer-coarse:hidden`}
             >
               Want to partner? Email us
             </a>
-            <a href={PARTNER_MAILTO} className={`${BUTTON} bg-[#4285f4] sm:text-xl not-pointer-coarse:hidden`}>
+            <a href={PARTNER_MAILTO} className={`${BUTTON} shrink-0 bg-[#4285f4] sm:text-xl not-pointer-coarse:hidden`}>
               Want to partner? Email us
             </a>
           </div>

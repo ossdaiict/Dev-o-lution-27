@@ -77,6 +77,18 @@ export const EVENT = {
 export const REGISTER_URL =
   "https://unstop.com/p/devolution-devolution-google-developers-group-dau-1872417?lb=4B4kkdta&utm_medium=Share&utm_source=conferences&utm_campaign=Dscdau58565";
 
+/** Partner logos sit on a dark card, so use the light version. `width` and `height` are the file's own. */
+export const PARTNERS = [
+  {
+    name: "Google Developer Groups Cloud Gandhinagar",
+    kind: "Community partner",
+    logo: "/partners/gdg-cloud-gandhinagar.png",
+    width: 1168,
+    height: 182,
+    color: BLUE,
+  },
+];
+
 /** Public contact details, shown in the site footer. */
 export const CONTACT = {
   email: "devolution.gdg.daiict@gmail.com",
