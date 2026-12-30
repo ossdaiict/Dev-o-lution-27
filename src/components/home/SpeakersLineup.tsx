@@ -24,6 +24,7 @@ const SPEAKERS: Speaker[] = [
     role: "Founder of E2M",
     image: "/speakers/manish-dudharejia.jpg",
     color: YELLOW,
+    instagram: "https://www.instagram.com/manishdudharejia",
     talkTitle: "AI and the Future of Work: What to Build, Learn and Become",
     talkSummary: [
       "AI is fundamentally changing how we work, build businesses, and create value. In this session, I will talk about the opportunities emerging in an AI-driven world, what skills will matter going forward, and how the next generation can make the most of this shift rather than be disrupted by it.",
@@ -46,7 +47,7 @@ const SPEAKERS: Speaker[] = [
 ];
 
 const COMING_SOON_SLOTS = [
-  { slot: "Speaker 03", hint: "Next reveal in orbit", color: RED },
+  { id: "upcoming-1", hint: "Next reveal in orbit", color: RED },
 ];
 
 function formatInstagramHandle(url: string) {
@@ -236,13 +237,6 @@ function SpeakerCard({ speaker, index }: { speaker: Speaker; index: number }) {
                   aria-hidden
                   className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/35 to-transparent opacity-0"
                 />
-                <span
-                  data-speaker-badge
-                  className="absolute left-2.5 top-2.5 border-2 border-black px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-black"
-                  style={{ backgroundColor: speaker.color }}
-                >
-                  Speaker 0{index + 1}
-                </span>
               </div>
 
               <div className="flex flex-1 flex-col p-4 sm:p-5">
@@ -272,7 +266,13 @@ function SpeakerCard({ speaker, index }: { speaker: Speaker; index: number }) {
                       aria-label={`${speaker.name} on Instagram (${formatInstagramHandle(speaker.instagram)})`}
                       title={formatInstagramHandle(speaker.instagram)}
                       data-magnetic="0.35"
-                      className="flex size-9 shrink-0 items-center justify-center border-2 border-[#f6f3ea] text-[#f6f3ea] shadow-[3px_3px_0_#4285f4] transition-[translate,background-color,color] hover:-translate-y-0.5 hover:bg-[#4285f4] hover:text-black"
+                      style={
+                        {
+                          boxShadow: `3px 3px 0 ${speaker.color}`,
+                          "--accent": speaker.color,
+                        } as React.CSSProperties
+                      }
+                      className="flex size-9 shrink-0 items-center justify-center border-2 border-[#f6f3ea] text-[#f6f3ea] transition-[translate,background-color,color] hover:-translate-y-0.5 hover:bg-[var(--accent)] hover:text-black"
                     >
                       <svg viewBox="0 0 24 24" fill="currentColor" className="size-4" aria-hidden>
                         <path d={INSTAGRAM_PATH} />
@@ -354,7 +354,7 @@ function SpeakerCard({ speaker, index }: { speaker: Speaker; index: number }) {
   );
 }
 
-function ComingSoonCard({ slot, hint, color }: { slot: string; hint: string; color: string }) {
+function ComingSoonCard({ hint, color }: { hint: string; color: string }) {
   return (
     <article
       data-lineup-card
@@ -387,10 +387,6 @@ function ComingSoonCard({ slot, hint, color }: { slot: string; hint: string; col
           style={{ color, "--side": "#000" } as React.CSSProperties}
         >
           ?
-        </span>
-
-        <span className="absolute left-2.5 top-2.5 border-2 border-[#f6f3ea]/50 bg-[#0c0d12] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#f6f3ea]/80">
-          {slot}
         </span>
       </div>
 
@@ -426,7 +422,6 @@ export function SpeakersLineup() {
         const cards = gsap.utils.toArray<HTMLElement>("[data-lineup-card]", grid);
         const photoClips = gsap.utils.toArray<HTMLElement>("[data-photo-clip]", grid);
         const photoImgs = gsap.utils.toArray<HTMLElement>("[data-photo-img]", grid);
-        const badges = gsap.utils.toArray<HTMLElement>("[data-speaker-badge]", grid);
         const metas = gsap.utils.toArray<HTMLElement>("[data-speaker-meta]", grid);
         const mysteryMarks = gsap.utils.toArray<HTMLElement>("[data-mystery-mark]", grid);
         const radars = gsap.utils.toArray<HTMLElement>("[data-radar]", grid);
@@ -441,10 +436,6 @@ export function SpeakersLineup() {
         });
         gsap.set(photoImgs, {
           scale: 1.15,
-        });
-        gsap.set(badges, {
-          scale: 0,
-          rotation: -12,
         });
         gsap.set(metas, {
           autoAlpha: 0,
@@ -494,19 +485,6 @@ export function SpeakersLineup() {
         );
 
         tl.to(
-          badges,
-          {
-            scale: 1,
-            rotation: 0,
-            duration: 0.5,
-            ease: "back.out(2.2)",
-            stagger: 0.14,
-            clearProps: "transform",
-          },
-          0.35,
-        );
-
-        tl.to(
           metas,
           {
             autoAlpha: 1,
@@ -551,8 +529,8 @@ export function SpeakersLineup() {
       {SPEAKERS.map((speaker, index) => (
         <SpeakerCard key={speaker.name} speaker={speaker} index={index} />
       ))}
-      {COMING_SOON_SLOTS.map((item) => (
-        <ComingSoonCard key={item.slot} {...item} />
+      {COMING_SOON_SLOTS.map(({ id, ...item }) => (
+        <ComingSoonCard key={id} {...item} />
       ))}
     </div>
   );
