@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { animate } from "animejs";
 import { prefersReducedMotion } from "@/lib/motion";
 
-/** The big "?" in the empty lineup, drifting as if weightless. */
+/** The big "?" in an empty section, drifting as if weightless. */
 export function FloatingMark() {
   const mark = useRef<HTMLParagraphElement>(null);
 
