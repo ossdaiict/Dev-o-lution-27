@@ -194,7 +194,7 @@ function SpeakerCard({ speaker, index }: { speaker: Speaker; index: number }) {
         }
       }}
       tabIndex={0}
-      aria-label={`${speaker.name} — click to flip for talk description`}
+      aria-label={`${speaker.name} - click to flip for talk description`}
       className="h-full cursor-pointer select-none"
     >
       <div ref={floatRef} className="h-full">

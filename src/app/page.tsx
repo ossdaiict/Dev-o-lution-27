@@ -245,7 +245,7 @@ export default function Home() {
         {/* ================= SPEAKERS ================= */}
         <section id="speakers" className={WRAP}>
           <SectionHeading title="The lineup" color={GREEN}>
-            Speaker reveals are ongoing — meet the first voices joining Dev-o-lution 2027.
+            Speaker reveals are ongoing - meet the first voices joining Dev-o-lution 2027.
           </SectionHeading>
 
           <SpeakersLineup />
@@ -257,7 +257,7 @@ export default function Home() {
             <div>
               <h3 className="font-display text-2xl sm:text-3xl">Want to join the lineup?</h3>
               <p className="mt-1 text-sm text-[#f6f3ea]/75 sm:text-base">
-                More speaker slots are open — pitch your talk for Dev-o-lution 2027.
+                More speaker slots are open - pitch your talk for Dev-o-lution 2027.
               </p>
             </div>
 
