@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { BLUE, RED, YELLOW } from "@/lib/event";
+import { BLUE, GREEN, RED, YELLOW } from "@/lib/event";
 import { gsap, MOTION_OK, prefersReducedMotion, useGSAP } from "@/lib/motion";
 
 export interface Speaker {
@@ -44,10 +44,39 @@ const SPEAKERS: Speaker[] = [
       "The session will end with an overview of best practices for deploying observable, debuggable, and responsible AI agents on Google Cloud without turning production operations into guesswork.",
     ],
   },
+  {
+    name: "Aashini Shah",
+    role: "CISO",
+    image: "/speakers/aashini-shah.jpg",
+    color: GREEN,
+    talkTitle: "Vibe Check Before You Vibe Code!",
+    talkSummary: [
+      "Vibe Check Before You Vibe Code! - Can We Trust the AI We're Building?",
+      "AI is transforming how we learn, work, innovate and solve problems. With the growing popularity of generative AI and vibe coding, the ability to build applications using AI is becoming easier than ever. But are we thinking enough about the risks behind the technology?",
+      "This interactive 45-minute session introduces responsible AI, AI security, governance, accountability and India's evolving regulatory direction. Through relatable scenarios, quick polls and interactive challenges, students will understand why building AI is not just about making it work, but making it safe, secure and trustworthy.",
+      "Key takeaways for the audience - by the end of the session, participants will be able to:",
+      "1. Understand the AI opportunity: Recognize how AI is transforming industries, engineering and everyday life.",
+      "2. Identify AI risks: Understand threats such as deepfakes, prompt injection, misinformation, data leakage and AI-enabled cyberattacks.",
+      "3. Think security-first: Appreciate why AI applications need security testing, data protection and controlled access.",
+      "4. Build responsibly: Understand the importance of fairness, transparency, human oversight and accountability.",
+      "5. Become responsible AI innovators: Recognize their role in developing AI solutions that are not just innovative, but trustworthy.",
+    ],
+  },
+  {
+    name: "Jaydip Parikh",
+    role: "Director - EDU SolPro",
+    image: "/speakers/jaydip-parikh.jpg",
+    color: RED,
+    talkTitle: "Using SEO, content and digital channels to improve visibility and attract customers.",
+    talkSummary: [
+      "A practical workshop on leveraging SEO, content marketing, AI and digital channels to enhance online visibility, attract the right audience and drive sustainable business growth. The session will explore actionable strategies and AI-powered tools to improve discoverability, strengthen customer engagement and turn digital presence into meaningful business opportunities.",
+    ],
+  },
 ];
 
 const COMING_SOON_SLOTS = [
-  { id: "upcoming-1", hint: "Next reveal in orbit", color: RED },
+  { id: "upcoming-1", hint: "Next reveal in orbit", color: YELLOW },
+  { id: "upcoming-2", hint: "Signal locked - dropping soon", color: BLUE },
 ];
 
 function formatInstagramHandle(url: string) {

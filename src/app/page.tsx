@@ -292,7 +292,7 @@ export default function Home() {
                   width={width}
                   height={height}
                   sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 85vw"
-                  className="max-h-24 w-full object-contain"
+                  className="max-h-28 w-full object-contain"
                 />
               </li>
             ))}

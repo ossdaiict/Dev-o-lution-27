@@ -87,6 +87,14 @@ export const PARTNERS = [
     height: 182,
     color: BLUE,
   },
+  {
+    name: "GDG On Campus Shree Swaminarayan Institute of Technology",
+    kind: "Community partner",
+    logo: "/partners/gdg-on-campus-ssit.png",
+    width: 953,
+    height: 949,
+    color: RED,
+  },
 ];
 
 /** Public contact details, shown in the site footer. */
