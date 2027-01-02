@@ -1,8 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { animate } from "animejs";
-import { prefersReducedMotion } from "@/lib/motion";
+import { useEffect, useState } from "react";
 
 // Event day: 17 January 2027, 00:00 (visitor's local time)
 const TARGET = new Date(2027, 0, 17, 0, 0, 0).getTime();
@@ -24,34 +22,6 @@ function parts(ms: number) {
   ];
 }
 
-/** One character of the clock. Rolls in from above whenever it changes; unchanged digits stay still. */
-function Digit({ char }: { char: string }) {
-  const el = useRef<HTMLSpanElement>(null);
-  const shown = useRef(char);
-
-  useEffect(() => {
-    if (shown.current === char) return;
-    shown.current = char;
-    if (!el.current || prefersReducedMotion()) return;
-
-    const roll = animate(el.current, {
-      y: { from: "-0.75em" },
-      opacity: { from: 0 },
-      duration: 420,
-      ease: "outBack(2.2)",
-    });
-    return () => void roll.cancel();
-  }, [char]);
-
-  return (
-    <span className="inline-block overflow-hidden align-bottom">
-      <span ref={el} className="inline-block">
-        {char}
-      </span>
-    </span>
-  );
-}
-
 export function Countdown() {
   // null until mounted, so server and client markup match
   const [left, setLeft] = useState<number | null>(null);
@@ -60,7 +30,14 @@ export function Countdown() {
     const tick = () => setLeft(TARGET - Date.now());
     tick();
     const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
+    const onVisible = () => {
+      if (!document.hidden) tick();
+    };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => {
+      clearInterval(id);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, []);
 
   if (left !== null && left <= 0) {
@@ -95,9 +72,7 @@ export function Countdown() {
             className={`${BLOCKS[i]} flex min-w-0 flex-1 flex-col items-center border-3 border-black py-3 text-black shadow-[5px_5px_0_#f6f3ea] sm:w-24 sm:flex-none`}
           >
             <span className="font-display text-4xl tabular-nums">
-              {(left === null ? "--" : String(value).padStart(2, "0")).split("").map((char, d) => (
-                <Digit key={d} char={char} />
-              ))}
+              {left === null ? "--" : String(value).padStart(2, "0")}
             </span>
             <span className="text-[0.7rem] font-bold min-[360px]:text-[0.8rem] sm:text-sm">
               {label}
